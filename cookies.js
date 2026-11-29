@@ -25,15 +25,15 @@
   }
 
   var T = {
-    nl: ['Cookies op FlitsFood', 'We gebruiken cookies en opslag op je toestel die nodig zijn om de site te laten werken, zoals je winkelmandje, je taal en inloggen. Met jouw toestemming gebruiken we ook een anonieme kijkerteller bij deals en volgen we op of zaakvoerders via onze mail binnenkomen. Geen advertenties, geen trackers van anderen.', 'Alleen noodzakelijke', 'Alles toestaan', 'Meer info'],
-    fr: ['Cookies sur FlitsFood', 'Nous utilisons des cookies et un stockage sur ton appareil nécessaires au fonctionnement du site, comme ton panier, ta langue et la connexion. Avec ton accord, nous utilisons aussi un compteur anonyme de visiteurs sur les deals et nous suivons si les restaurateurs arrivent via notre e-mail. Pas de publicité, pas de traceurs tiers.', 'Uniquement nécessaires', 'Tout accepter', 'Plus d’infos'],
-    en: ['Cookies on FlitsFood', 'We use cookies and storage on your device that the site needs to work, such as your basket, your language and signing in. With your consent we also use an anonymous viewer count on deals and track whether restaurant owners arrive via our email. No ads, no third-party trackers.', 'Necessary only', 'Allow all', 'More info'],
-    de: ['Cookies auf FlitsFood', 'Wir verwenden Cookies und Speicher auf deinem Gerät, die für die Website nötig sind, etwa für Warenkorb, Sprache und Anmeldung. Mit deiner Zustimmung nutzen wir außerdem einen anonymen Besucherzähler bei Deals und verfolgen, ob Gastronomen über unsere E-Mail kommen. Keine Werbung, keine Tracker von Dritten.', 'Nur notwendige', 'Alle erlauben', 'Mehr Infos'],
-    es: ['Cookies en FlitsFood', 'Usamos cookies y almacenamiento en tu dispositivo necesarios para que el sitio funcione, como tu cesta, tu idioma y el inicio de sesión. Con tu permiso también usamos un contador anónimo de visitantes en las ofertas y comprobamos si los dueños de restaurantes llegan por nuestro correo. Sin anuncios ni rastreadores de terceros.', 'Solo necesarias', 'Permitir todas', 'Más información'],
-    it: ['Cookie su FlitsFood', 'Usiamo cookie e memoria sul tuo dispositivo necessari al funzionamento del sito, come il carrello, la lingua e l’accesso. Con il tuo consenso usiamo anche un contatore anonimo dei visitatori sulle offerte e verifichiamo se i ristoratori arrivano tramite la nostra e-mail. Niente pubblicità, niente tracker di terzi.', 'Solo necessari', 'Consenti tutti', 'Maggiori info'],
-    tr: ['FlitsFood’ta çerezler', 'Sitenin çalışması için gereken çerezleri ve cihazındaki depolamayı kullanıyoruz: sepetin, dilin ve giriş gibi. İzninle, fırsatlarda anonim bir ziyaretçi sayacı da kullanıyor ve restoran sahiplerinin e-postamız üzerinden gelip gelmediğini takip ediyoruz. Reklam yok, üçüncü taraf takipçi yok.', 'Yalnızca gerekli', 'Tümüne izin ver', 'Daha fazla bilgi'],
-    pl: ['Pliki cookie w FlitsFood', 'Używamy plików cookie i pamięci na Twoim urządzeniu, które są potrzebne do działania strony, np. koszyk, język i logowanie. Za Twoją zgodą używamy też anonimowego licznika odwiedzających przy ofertach i sprawdzamy, czy restauratorzy trafiają do nas z naszego e-maila. Bez reklam i bez zewnętrznych trackerów.', 'Tylko niezbędne', 'Zezwól na wszystkie', 'Więcej informacji'],
-    ar: ['ملفات تعريف الارتباط على FlitsFood', 'نستخدم ملفات تعريف الارتباط والتخزين على جهازك اللازمة لعمل الموقع، مثل سلة التسوق واللغة وتسجيل الدخول. وبموافقتك نستخدم أيضًا عدّادًا مجهول الهوية للزوار في العروض ونتابع ما إذا كان أصحاب المطاعم يصلون عبر رسائلنا. لا إعلانات ولا أدوات تتبع من أطراف أخرى.', 'الضرورية فقط', 'السماح بالكل', 'مزيد من المعلومات']
+    nl: ['We gebruiken cookies die nodig zijn om de site te laten werken. Met jouw toestemming tellen we ook anoniem bezoeken mee.', 'Alleen nodige', 'Akkoord', 'Meer info'],
+    fr: ['Nous utilisons les cookies nécessaires au fonctionnement du site. Avec ton accord, nous comptons aussi les visites de façon anonyme.', 'Nécessaires', 'D’accord', 'Plus d’infos'],
+    en: ['We use cookies the site needs to work. With your consent we also count visits anonymously.', 'Necessary only', 'OK', 'More info'],
+    de: ['Wir verwenden Cookies, die für die Website nötig sind. Mit deiner Zustimmung zählen wir Besuche auch anonym.', 'Nur nötige', 'Einverstanden', 'Mehr Infos'],
+    es: ['Usamos las cookies necesarias para que el sitio funcione. Con tu permiso también contamos las visitas de forma anónima.', 'Solo necesarias', 'Aceptar', 'Más info'],
+    it: ['Usiamo i cookie necessari al funzionamento del sito. Con il tuo consenso contiamo anche le visite in modo anonimo.', 'Solo necessari', 'Accetto', 'Più info'],
+    tr: ['Sitenin çalışması için gereken çerezleri kullanıyoruz. İzninle ziyaretleri anonim olarak da sayıyoruz.', 'Yalnızca gerekli', 'Tamam', 'Bilgi'],
+    pl: ['Używamy plików cookie potrzebnych do działania strony. Za Twoją zgodą liczymy też anonimowo odwiedziny.', 'Tylko niezbędne', 'Zgoda', 'Więcej'],
+    ar: ['نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. وبموافقتك نحسب الزيارات أيضًا دون معرفة هويتك.', 'الضرورية فقط', 'موافق', 'مزيد من المعلومات']
   };
   function lang() {
     var l = '';
@@ -49,26 +49,25 @@
     var l = lang(), t = T[l];
     var css = document.createElement('style');
     css.textContent =
-      '.ffc{position:fixed;z-index:2147483000;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:#151111;color:#f6efe9;' +
-      'border:1px solid #2c2423;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);padding:18px 18px 16px;font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}' +
-      '.ffc h2{margin:0 0 6px;font-size:16px;font-weight:700;color:#fff}.ffc p{margin:0 0 14px;color:#d8ccc6}' +
-      '.ffc a{color:#ffb627}.ffc .ffc-b{display:flex;gap:8px;flex-wrap:wrap}' +
-      '.ffc button{flex:1 1 160px;min-height:44px;border-radius:12px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;padding:0 14px}' +
+      '.ffc{position:fixed;z-index:2147483000;left:12px;right:12px;bottom:12px;max-width:680px;margin:0 auto;background:#151111;color:#e9dfd9;' +
+      'border:1px solid #2c2423;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:12px 12px 12px 16px;font:13px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;' +
+      'display:flex;align-items:center;gap:12px}' +
+      '.ffc p{margin:0;flex:1}.ffc a{color:#ffb627;white-space:nowrap}.ffc .ffc-b{display:flex;gap:6px;flex:none}' +
+      '.ffc button{min-height:40px;border-radius:10px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;padding:0 14px;white-space:nowrap}' +
       '.ffc .ffc-n{background:transparent;color:#fff;border:1.5px solid #6d5f5a}.ffc .ffc-a{background:#e21321;color:#fff;border:1.5px solid #e21321}' +
       '.ffc button:focus-visible{outline:3px solid #ffb627;outline-offset:2px}' +
-      '@media (max-width:420px){.ffc{left:10px;right:10px;bottom:10px;padding:16px}}';
+      '@media (max-width:600px){.ffc{flex-direction:column;align-items:stretch;gap:10px;padding:12px}.ffc .ffc-b button{flex:1}}';
     box = document.createElement('div');
     box.className = 'ffc';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-live', 'polite');
-    box.setAttribute('aria-label', t[0]);
+    box.setAttribute('aria-label', 'Cookies');
     if (l === 'ar') box.dir = 'rtl';
-    box.innerHTML = '<h2></h2><p><span></span> <a href="/privacy/#cookies"></a></p><div class="ffc-b"><button type="button" class="ffc-n"></button><button type="button" class="ffc-a"></button></div>';
-    box.querySelector('h2').textContent = t[0];
-    box.querySelector('span').textContent = t[1];
-    box.querySelector('a').textContent = t[4];
-    box.querySelector('.ffc-n').textContent = t[2];
-    box.querySelector('.ffc-a').textContent = t[3];
+    box.innerHTML = '<p><span></span> <a href="/privacy/#cookies"></a></p><div class="ffc-b"><button type="button" class="ffc-n"></button><button type="button" class="ffc-a"></button></div>';
+    box.querySelector('span').textContent = t[0];
+    box.querySelector('a').textContent = t[3];
+    box.querySelector('.ffc-n').textContent = t[1];
+    box.querySelector('.ffc-a').textContent = t[2];
     box.querySelector('.ffc-n').onclick = function () { write('nodig'); close(); };
     box.querySelector('.ffc-a').onclick = function () { write('alle'); close(); };
     box.appendChild(css);
