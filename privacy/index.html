@@ -26,9 +26,11 @@
   li { margin: 3px 0; }
   a { color: var(--red); }
   .err { color: var(--red); }
+  .ck-btn { font: 600 14px/1 inherit; font-family: inherit; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
   footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 16px 40px; }
   @media print { header, footer { display: none; } body { background: #fff; } .card { border: 0; padding: 0; } }
 </style>
+<script src="/cookies.js"></script>
 </head>
 <body>
 <header><a href="/" aria-label="FlitsFood, naar de startpagina"><img src="/img/nz/logo.png?v=1" alt="FlitsFood" width="1110" height="312"></a></header>
@@ -55,7 +57,11 @@
     t.body.trim().split(/\n\s*\n/).forEach(function (block) {
       var lines = block.trim().split('\n'), list = [];
       lines.forEach(function (line) {
-        if (/^## /.test(line)) html += '<h2>' + esc(line.slice(3)) + '</h2>';
+        if (/^## /.test(line)) {
+          var ck = /cookie/i.test(line);
+          html += '<h2' + (ck ? ' id="cookies"' : '') + '>' + esc(line.slice(3)) + '</h2>';
+          if (ck) html += '<p><button type="button" class="ck-btn" onclick="window.ffConsent && window.ffConsent.open()">Cookie-instellingen wijzigen</button></p>';
+        }
         else if (/^- /.test(line)) list.push('<li>' + link(esc(line.slice(2))) + '</li>');
         else {
           if (list.length) { html += '<ul>' + list.join('') + '</ul>'; list = []; }
@@ -65,6 +71,7 @@
       if (list.length) html += '<ul>' + list.join('') + '</ul>';
     });
     doc.innerHTML = html;
+    if (location.hash === '#cookies') { var c = document.getElementById('cookies'); if (c) c.scrollIntoView(); }
   }
   fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_kind: 'privacy' }) })
     .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })

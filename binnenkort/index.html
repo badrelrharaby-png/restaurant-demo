@@ -93,6 +93,7 @@
   button { font: 600 14px 'Inter', sans-serif; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--red); color: #fff; cursor: pointer; }
   .fout { color: var(--red2); font-size: 13px; margin-top: 8px; }
 </style>
+<script src="/cookies.js"></script>
 </head>
 <body>
 <section class="hero">
@@ -148,7 +149,7 @@
   </div>
 </section>
 <footer>
-  © FlitsFood
+  © FlitsFood · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/privacy/#cookies" style="color:inherit" onclick="if(window.ffConsent){event.preventDefault();ffConsent.open();}">Cookies</a>
   <details id="team">
     <summary>Team</summary>
     <form method="post" action="/gate.php">

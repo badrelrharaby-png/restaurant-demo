@@ -1,6 +1,6 @@
 /* Opvolging van de mail aan zaakvoerders.
- * Wie via een link in de mail komt, heeft ?m=<code> in de url. We bewaren die code in deze browser,
- * zodat ook latere stappen (video bekijken, aanmelden, afspraak boeken) bij dat restaurant terechtkomen.
+ * Wie via een link in de mail komt, heeft ?m=<code> in de url. Met toestemming (cookiemelding) bewaren we die code
+ * in deze browser, zodat ook latere stappen (video bekijken, aanmelden, afspraak boeken) bij dat restaurant terechtkomen.
  * Gebruik: <script src="/m/t.js" data-page="video"></script>  en  window.ffMail.track('geboekt')
  */
 (function () {
@@ -9,10 +9,18 @@
   var OK = /^[a-f0-9]{32}$/;
   var qs = new URLSearchParams(location.search);
   var t = qs.get('m');
+  // Bewaren op het toestel (zodat latere pagina's ook meetellen) alleen met toestemming via de cookiemelding.
+  function mag() {
+    try { var c = JSON.parse(localStorage.getItem('ff_cookies') || 'null'); return !!c && c.keuze === 'alle'; } catch (e) { return false; }
+  }
   try {
-    if (t && OK.test(t)) localStorage.setItem('ff_m', t);
-    else t = localStorage.getItem('ff_m');
+    if (t && OK.test(t)) { if (mag()) localStorage.setItem('ff_m', t); }
+    else t = mag() ? localStorage.getItem('ff_m') : null;
   } catch (e) { /* privévenster: alleen deze pagina */ }
+  var vanUrl = t;
+  if (window.ffConsent) window.ffConsent.onChange(function (ok) {
+    try { if (ok && vanUrl && OK.test(vanUrl)) localStorage.setItem('ff_m', vanUrl); } catch (e) {}
+  });
   if (!t || !OK.test(t)) t = null;
   // De code niet in de adresbalk laten staan (zodat ze niet mee gedeeld wordt).
   if (qs.has('m') && history.replaceState) {
