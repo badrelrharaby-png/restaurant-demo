@@ -52,6 +52,7 @@
     <a class="role" data-role="keuken"><span class="ico">🍳</span><span class="txt"><span class="name"></span><span class="desc"></span></span><span class="arr">›</span></a>
     <a class="role" data-role="koerier"><span class="ico">🛵</span><span class="txt"><span class="name"></span><span class="desc"></span></span><span class="arr">›</span></a>
     <a class="role" data-role="eigenaar"><span class="ico">📊</span><span class="txt"><span class="name"></span><span class="desc"></span></span><span class="arr">›</span></a>
+    <a class="role" data-role="resto"><span class="ico">⚡</span><span class="txt"><span class="name"></span><span class="desc"></span></span><span class="arr">›</span></a>
   </div>
   <p class="foot" id="foot"></p>
 </main>
@@ -67,15 +68,15 @@
   store.set('flitsfood-partner', '1');
 
   var TX = {
-    nl: ['Wie ben je?', 'Kies hoe je FlitsFood gebruikt. De app onthoudt je keuze.', 'Keuken', 'Bestellingen ontvangen, menu en ritten', 'Koerier', 'Je ritten, rooster en beschikbaarheid', 'Eigenaar', 'Cijfers, rooster, codes en instellingen', 'Wisselen kan altijd via "Wissel van rol".', 'laatst'],
-    en: ['Who are you?', 'Choose how you use FlitsFood. The app remembers your choice.', 'Kitchen', 'Receive orders, menu and rides', 'Courier', 'Your rides, roster and availability', 'Owner', 'Figures, roster, codes and settings', 'You can always switch via "Switch role".', 'last'],
-    fr: ['Qui es-tu ?', 'Choisis comment tu utilises FlitsFood. L’app retient ton choix.', 'Cuisine', 'Recevoir les commandes, menu et courses', 'Livreur', 'Tes courses, ton planning et tes disponibilités', 'Propriétaire', 'Chiffres, planning, codes et réglages', 'Tu peux toujours changer via « Changer de rôle ».', 'dernier'],
-    de: ['Wer bist du?', 'Wähle, wie du FlitsFood nutzt. Die App merkt sich deine Wahl.', 'Küche', 'Bestellungen empfangen, Menü und Fahrten', 'Kurier', 'Deine Fahrten, Dienstplan und Verfügbarkeit', 'Inhaber', 'Zahlen, Dienstplan, Codes und Einstellungen', 'Wechseln geht immer über „Rolle wechseln“.', 'zuletzt'],
-    tr: ['Sen kimsin?', 'FlitsFood’u nasıl kullandığını seç. Uygulama seçimini hatırlar.', 'Mutfak', 'Siparişleri al, menü ve teslimatlar', 'Kurye', 'Teslimatların, vardiyan ve müsaitliğin', 'Sahip', 'Rakamlar, vardiya planı, kodlar ve ayarlar', '“Rol değiştir” ile her zaman değiştirebilirsin.', 'son'],
-    es: ['¿Quién eres?', 'Elige cómo usas FlitsFood. La app recuerda tu elección.', 'Cocina', 'Recibir pedidos, menú y repartos', 'Repartidor', 'Tus repartos, horario y disponibilidad', 'Propietario', 'Cifras, horario, códigos y ajustes', 'Siempre puedes cambiar con «Cambiar de rol».', 'último'],
-    it: ['Chi sei?', 'Scegli come usi FlitsFood. L’app ricorda la tua scelta.', 'Cucina', 'Ricevi ordini, menu e consegne', 'Corriere', 'Le tue consegne, turni e disponibilità', 'Titolare', 'Numeri, turni, codici e impostazioni', 'Puoi sempre cambiare con «Cambia ruolo».', 'ultimo'],
-    pl: ['Kim jesteś?', 'Wybierz, jak korzystasz z FlitsFood. Aplikacja zapamięta wybór.', 'Kuchnia', 'Odbieranie zamówień, menu i kursy', 'Kurier', 'Twoje kursy, grafik i dostępność', 'Właściciel', 'Wyniki, grafik, kody i ustawienia', 'Zmienić możesz zawsze przez „Zmień rolę”.', 'ostatnio'],
-    ar: ['من أنت؟', 'اختر كيف تستخدم FlitsFood. يتذكر التطبيق اختيارك.', 'المطبخ', 'استلام الطلبات والقائمة والتوصيلات', 'المندوب', 'توصيلاتك وجدولك وأوقات توفرك', 'المالك', 'الأرقام والجدول والرموز والإعدادات', 'يمكنك التغيير دائمًا عبر «تغيير الدور».', 'الأخير']
+    nl: ['Wie ben je?', 'Kies hoe je FlitsFood gebruikt. De app onthoudt je keuze.', 'Keuken', 'Bestellingen ontvangen, menu en ritten', 'Koerier', 'Je ritten, rooster en beschikbaarheid', 'Eigenaar', 'Cijfers, rooster, codes en instellingen', 'Wisselen kan altijd via "Wissel van rol".', 'laatst', 'Deals en marketing', 'Flits deals, profiel, flyers en mailcampagnes'],
+    en: ['Who are you?', 'Choose how you use FlitsFood. The app remembers your choice.', 'Kitchen', 'Receive orders, menu and rides', 'Courier', 'Your rides, roster and availability', 'Owner', 'Figures, roster, codes and settings', 'You can always switch via "Switch role".', 'last', 'Deals and marketing', 'Flash deals, profile, flyers and email campaigns'],
+    fr: ['Qui es-tu ?', 'Choisis comment tu utilises FlitsFood. L’app retient ton choix.', 'Cuisine', 'Recevoir les commandes, menu et courses', 'Livreur', 'Tes courses, ton planning et tes disponibilités', 'Propriétaire', 'Chiffres, planning, codes et réglages', 'Tu peux toujours changer via « Changer de rôle ».', 'dernier', 'Offres et marketing', 'Offres flash, profil, flyers et campagnes e-mail'],
+    de: ['Wer bist du?', 'Wähle, wie du FlitsFood nutzt. Die App merkt sich deine Wahl.', 'Küche', 'Bestellungen empfangen, Menü und Fahrten', 'Kurier', 'Deine Fahrten, Dienstplan und Verfügbarkeit', 'Inhaber', 'Zahlen, Dienstplan, Codes und Einstellungen', 'Wechseln geht immer über „Rolle wechseln“.', 'zuletzt', 'Deals und Marketing', 'Flash-Deals, Profil, Flyer und E-Mail-Kampagnen'],
+    tr: ['Sen kimsin?', 'FlitsFood’u nasıl kullandığını seç. Uygulama seçimini hatırlar.', 'Mutfak', 'Siparişleri al, menü ve teslimatlar', 'Kurye', 'Teslimatların, vardiyan ve müsaitliğin', 'Sahip', 'Rakamlar, vardiya planı, kodlar ve ayarlar', '“Rol değiştir” ile her zaman değiştirebilirsin.', 'son', 'Fırsatlar ve pazarlama', 'Flaş fırsatlar, profil, el ilanları ve e-posta kampanyaları'],
+    es: ['¿Quién eres?', 'Elige cómo usas FlitsFood. La app recuerda tu elección.', 'Cocina', 'Recibir pedidos, menú y repartos', 'Repartidor', 'Tus repartos, horario y disponibilidad', 'Propietario', 'Cifras, horario, códigos y ajustes', 'Siempre puedes cambiar con «Cambiar de rol».', 'último', 'Ofertas y marketing', 'Ofertas flash, perfil, folletos y campañas de email'],
+    it: ['Chi sei?', 'Scegli come usi FlitsFood. L’app ricorda la tua scelta.', 'Cucina', 'Ricevi ordini, menu e consegne', 'Corriere', 'Le tue consegne, turni e disponibilità', 'Titolare', 'Numeri, turni, codici e impostazioni', 'Puoi sempre cambiare con «Cambia ruolo».', 'ultimo', 'Offerte e marketing', 'Offerte lampo, profilo, volantini e campagne email'],
+    pl: ['Kim jesteś?', 'Wybierz, jak korzystasz z FlitsFood. Aplikacja zapamięta wybór.', 'Kuchnia', 'Odbieranie zamówień, menu i kursy', 'Kurier', 'Twoje kursy, grafik i dostępność', 'Właściciel', 'Wyniki, grafik, kody i ustawienia', 'Zmienić możesz zawsze przez „Zmień rolę”.', 'ostatnio', 'Oferty i marketing', 'Oferty flash, profil, ulotki i kampanie e-mail'],
+    ar: ['من أنت؟', 'اختر كيف تستخدم FlitsFood. يتذكر التطبيق اختيارك.', 'المطبخ', 'استلام الطلبات والقائمة والتوصيلات', 'المندوب', 'توصيلاتك وجدولك وأوقات توفرك', 'المالك', 'الأرقام والجدول والرموز والإعدادات', 'يمكنك التغيير دائمًا عبر «تغيير الدور».', 'الأخير', 'العروض والتسويق', 'العروض السريعة والملف والنشرات وحملات البريد']
   };
   var lang = (store.get('flitsfood-taal') || (navigator.language || 'nl')).slice(0, 2).toLowerCase();
   if (!TX[lang]) lang = 'nl';
@@ -88,7 +89,7 @@
 
   var last = store.get('flitsfood-rol');
   var kies = /[?&]kies=1/.test(location.search);
-  var roles = { keuken: [x[2], x[3]], koerier: [x[4], x[5]], eigenaar: [x[6], x[7]] };
+  var roles = { keuken: [x[2], x[3]], koerier: [x[4], x[5]], eigenaar: [x[6], x[7]], resto: [x[10], x[11]] };
   Array.prototype.forEach.call(document.querySelectorAll('.role'), function (a) {
     var r = a.getAttribute('data-role');
     a.href = url(r);
