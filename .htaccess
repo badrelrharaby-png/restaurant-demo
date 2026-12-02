@@ -13,3 +13,11 @@ RewriteRule ^ /gate.php [L,QSA]
 RewriteCond %{QUERY_STRING} (^|&)toegang=
 RewriteRule ^ /gate.php [L,QSA]
 # --- einde afscherming ------------------------------------------------------------
+
+# HTML altijd opnieuw controleren bij de server: zo krijgen keukentablets, koeriers en klanten een nieuwe versie
+# meteen (de scripts zelf hebben een unieke naam per versie en mogen lang in de cache blijven).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
