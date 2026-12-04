@@ -53,6 +53,12 @@
   .resto a.aanmeldknop { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 20px; border-radius: 12px; border: 0;
     background: linear-gradient(100deg, var(--red), var(--red2)); color: #fff; font: 600 15px 'Inter', sans-serif; text-decoration: none; }
   .resto a.aanmeldknop:hover { filter: brightness(1.08); }
+  .resto-knoppen { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .resto a.afspraakknop { display: inline-flex; align-items: center; margin-top: 14px; padding: 10.5px 18px; border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,.25); color: #fff; font: 600 15px 'Inter', sans-serif; text-decoration: none; }
+  .resto a.afspraakknop:hover { border-color: #fff; }
+  .resto p.vraag { font-size: 13px; margin-top: 12px; }
+  .resto p.vraag a { border-bottom-width: 1px; font-weight: 500; }
   .reken { margin-top: 18px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.1); }
   .schuif { margin-bottom: 16px; }
   .schuif label { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
@@ -103,8 +109,12 @@
     <div class="punten"><span><b>⚡</b> Flits deals</span><span><b>€</b> Cashback op je bestelling</span><span><b>♥</b> Lokale zaken</span></div>
     <div class="resto">
       <strong>Heb je een restaurant?</strong>
-      <p>Doe mee vanaf de start: €1 per bestelling, geen percentage, geen abonnement. Mail ons op <a href="mailto:info@flitsfood.com">info@flitsfood.com</a>.</p>
-      <a class="aanmeldknop" href="/aanmelden/">Meld je restaurant aan <span aria-hidden="true">→</span></a>
+      <p>Doe mee vanaf de start: €1 per bestelling, geen percentage, geen abonnement. <b style="color:#fff">Gratis aansluiten en geen verplichting.</b></p>
+      <div class="resto-knoppen">
+        <a class="aanmeldknop" href="/aanmelden/">Meld je restaurant aan <span aria-hidden="true">→</span></a>
+        <a class="afspraakknop" href="/kennismaking/">Boek een afspraak</a>
+      </div>
+      <p class="vraag">Vragen? Mail <a href="mailto:info@flitsfood.com">info@flitsfood.com</a></p>
 
       <div class="reken" id="reken">
         <div class="schuif">
@@ -148,7 +158,8 @@
 </section>
 <footer>
   © FlitsFood · <a href="/privacy/" style="color:inherit">Privacy</a> · <a href="/privacy/#cookies" style="color:inherit" onclick="if(window.ffConsent){event.preventDefault();ffConsent.open();}">Cookies</a>
-  <details id="team">
+  <!-- Toegang voor het team: alleen zichtbaar via flitsfood.com/?team (of na een foute code). -->
+  <details id="team" hidden>
     <summary>Team</summary>
     <form method="post" action="/gate.php">
       <input name="toegang" type="password" placeholder="Toegangscode" autocomplete="off" aria-label="Toegangscode">
@@ -185,7 +196,11 @@
     ['aantal', 'bedrag', 'pTa', 'pUe', 'pDe'].forEach(function (id) { $(id).addEventListener('input', reken); });
     reken();
   })();
-  if (location.search.indexOf('fout=1') > -1) { document.getElementById('team').open = true; document.getElementById('fout').hidden = false; }
+  (function () {
+    var t = document.getElementById('team'), q = location.search;
+    if (/[?&]team(=|&|$)/.test(q) || q.indexOf('fout=1') > -1) { t.hidden = false; t.open = true; }
+    if (q.indexOf('fout=1') > -1) document.getElementById('fout').hidden = false;
+  })();
 </script>
 <script src="/m/t.js" data-page="berekenen"></script>
 </body>
