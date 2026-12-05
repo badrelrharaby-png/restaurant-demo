@@ -186,6 +186,20 @@
   .mand{transition:transform .25s ease,opacity .25s ease}
   .mand.leeg{transform:translate(-50%,140%);opacity:0;pointer-events:none}
   .mand small:empty{display:none}
+  /* strakkere mandbalk: totaal, daaronder besparing en cashback op één regel */
+  .mand{padding:10px 10px 10px 16px;gap:10px;border-radius:18px;align-items:center}
+  .mand .aantal{display:none!important}
+  .mand .aantal{flex:none;min-width:30px;height:30px;display:grid;place-items:center;padding:0 8px;border-radius:9px;font-size:15px;background:rgba(255,255,255,.2)}
+  .mand .tot{flex:1;min-width:0;display:grid;gap:3px;line-height:1.1}
+  .mand .bedrag{display:flex;align-items:baseline;gap:6px}
+  .mand .som{font-size:20px;font-weight:800;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+  .mand .tot s{margin:0;font-size:12.5px;font-weight:500;opacity:.75}
+  .mand .voordeel{display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden}
+  .mand .voordeel:empty{display:none}
+  .mand .chip{flex:none;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.18);white-space:nowrap}
+  .mand .chip.cbk{background:#fff;color:#17803a}
+  body.balk-zwart .mand .chip.cbk{background:#e5f6ea}
+  .mand .afr{flex:none;margin-left:0;padding:13px 16px;border-radius:13px;font-size:15px;font-weight:800}
   .bespaar{background:#fff4da;color:#8a5a00}
   .label.huis{background:#151313;color:#fff}
   .tabs a.aan{border-color:#151313}
@@ -301,7 +315,7 @@
   <div class="uitleg">
     <h2>Lichtgrijs met witte kaarten</h2><p style="margin-bottom:10px">Grijze achtergrond met witte blokken, zoals Meituan.</p><h2 style="font-size:15px">Wat is er anders dan nu?</h2>
     <ul>
-<li><b>Cashback per gerecht</b> in het groen onder de prijs: 10% van wat je betaalt, bij een flitsdeal van de dealprijs.</li><li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen rood met gele knop, rood met witte knop en zwart.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
+<li><b>Cashback per gerecht</b> in het groen onder de prijs: 10% van wat je betaalt, bij een flitsdeal van de dealprijs.</li><li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. In de balk zie je meteen wat je bespaart en hoeveel cashback je krijgt. Met de knop erboven wissel je tussen rood met gele knop, rood met witte knop en zwart.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
       <li><b>Sterren en beoordelingen</b> meteen onder de naam en als aparte rij.</li>
       <li><b>Bezorgen of afhalen</b> als knop, levertijd en kosten in drie vakjes.</li>
       <li><b>Flitsdeal</b> zichtbaar op de zaakpagina met aftelklok.</li>
@@ -319,7 +333,7 @@
 
 <div id="nu"><iframe data-src="/#/r/lucky-poke-809f" title="Huidige restopagina"></iframe></div>
 
-<div class="mand leeg"><span class="aantal">0</span><span class="tot"><span class="som">€ 0,00</span><s></s><small></small></span><span class="afr">Afrekenen</span></div>
+<div class="mand leeg"><span class="aantal">0</span><span class="tot"><span class="bedrag"><span class="som">€ 0,00</span><s></s></span><span class="voordeel"></span></span><span class="afr">Afrekenen</span></div>
 <button class="balkknop weg" type="button">Balk: rood + geel ⇄</button>
 
 <script>
@@ -433,7 +447,9 @@ document.addEventListener('click', ev => {
   mand.querySelector('.aantal').textContent = stuks;
   mand.querySelector('.som').textContent = eu(som);
   mand.querySelector('s').textContent = voor - som > 0.004 ? eu(voor) : '';
-  mand.querySelector('small').textContent = voor - som > 0.004 ? 'Je bespaart ' + eu(voor - som) + ' met de flitsdeal' : '';
+  const cbBedrag = Math.round(som * 10) / 100;   // 10% cashback op wat je voor het eten betaalt
+  mand.querySelector('.voordeel').innerHTML = (voor - som > 0.004 ? '<span class="chip">−' + eu(voor - som) + '</span>' : '')
+    + '<span class="chip cbk">↺ ' + eu(cbBedrag) + ' cashback</span>';
   mand.classList.remove('leeg'); knop.classList.remove('weg');
   p.classList.add('tik'); setTimeout(() => p.classList.remove('tik'), 150);
 });
