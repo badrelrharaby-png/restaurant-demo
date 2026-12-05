@@ -189,6 +189,8 @@
   .balkknop{position:fixed;right:16px;bottom:92px;z-index:41;background:#fff;color:#151313;border:1px solid #e3e1de;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .25s}
   body.toon-nu .balkknop,.balkknop.weg{opacity:0;pointer-events:none}
   .plus.tik{transform:scale(1.15);transition:transform .12s}
+  .cb{font-size:12px;font-weight:600;color:#17803a;margin-top:4px}
+  .cb span{font-weight:700}
 </style>
 </head>
 <body>
@@ -296,7 +298,7 @@
   <div class="uitleg">
     <h2>Donkere kop, witte menukaart</h2><p style="margin-bottom:10px">Bovenaan het donker van FlitsFood, de menukaart zelf in het wit.</p><h2 style="font-size:15px">Wat is er anders dan nu?</h2>
     <ul>
-<li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen een rode en een zwarte balk.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
+<li><b>Cashback per gerecht</b> in het groen onder de prijs: 10% van wat je betaalt, bij een flitsdeal van de dealprijs.</li><li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen een rode en een zwarte balk.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
       <li><b>Sterren en beoordelingen</b> meteen onder de naam en als aparte rij.</li>
       <li><b>Bezorgen of afhalen</b> als knop, levertijd en kosten in drie vakjes.</li>
       <li><b>Flitsdeal</b> zichtbaar op de zaakpagina met aftelklok.</li>
@@ -397,6 +399,21 @@ tabs.forEach(a => a.onclick = ev => {
   scrollTo({top: s.getBoundingClientRect().top + scrollY - 200, behavior: 'smooth'});
 });
 
+// Cashback onder de prijs: 10% van wat je voor het gerecht betaalt (bij een flitsdeal: van de dealprijs)
+const cbEuro = x => '€ ' + x.toFixed(2).replace('.', ',');
+document.querySelectorAll('#nieuw .item, #nieuw .pop').forEach(k => {
+  if (k.classList.contains('uit')) return;
+  const nu = k.querySelector('.nieuw');
+  const vak = k.querySelector('.prijs') || k.querySelector('.prijsrij');
+  if (!vak) return;
+  const m = (nu ? nu.textContent : vak.textContent).match(/€\s?(\d+),(\d{2})/);
+  if (!m) return;
+  const cb = Math.round(Number(m[1] + '.' + m[2]) * 10) / 100;
+  const r = document.createElement('div');
+  r.className = 'cb';
+  r.innerHTML = '<span aria-hidden="true">↺</span> ' + cbEuro(cb) + ' cashback';
+  vak.after(r);
+});
 // Mandbalk verschijnt pas na de eerste +; rood of zwart om te vergelijken
 const mand = document.querySelector('.mand'), knop = document.querySelector('.balkknop');
 const geld = t => Number(t.replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
