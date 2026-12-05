@@ -178,6 +178,7 @@
   .tabs a.aan{border-color:#151313}
   body.balk-zwart .mand{background:#151313;box-shadow:0 8px 24px rgba(0,0,0,.3)}
   body.balk-zwart .mand .afr{background:var(--rood);color:#fff}
+  body.balk-geel .mand .afr{background:var(--goud);color:#151313}
   .balkknop{position:fixed;right:16px;bottom:92px;z-index:41;background:#fff;color:#151313;border:1px solid #e3e1de;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .25s}
   body.toon-nu .balkknop,.balkknop.weg{opacity:0;pointer-events:none}
   .plus.tik{transform:scale(1.15);transition:transform .12s}
@@ -287,7 +288,7 @@
   <div class="uitleg">
     <h2>Puur wit</h2><p style="margin-bottom:10px">Alles wit, zoals Uber Eats en DoorDash. Rood alleen voor knoppen en prijzen.</p><h2 style="font-size:15px">Wat is er anders dan nu?</h2>
     <ul>
-<li><b>Cashback per gerecht</b> in het groen onder de prijs: 10% van wat je betaalt, bij een flitsdeal van de dealprijs.</li><li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen een rode en een zwarte balk.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
+<li><b>Cashback per gerecht</b> in het groen onder de prijs: 10% van wat je betaalt, bij een flitsdeal van de dealprijs.</li><li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen rood met gele knop, rood met witte knop en zwart.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
       <li><b>Sterren en beoordelingen</b> meteen onder de naam en als aparte rij.</li>
       <li><b>Bezorgen of afhalen</b> als knop, levertijd en kosten in drie vakjes.</li>
       <li><b>Flitsdeal</b> zichtbaar op de zaakpagina met aftelklok.</li>
@@ -306,7 +307,7 @@
 <div id="nu"><iframe data-src="/#/r/lucky-poke-809f" title="Huidige restopagina"></iframe></div>
 
 <div class="mand leeg"><span class="aantal">0</span><span class="tot"><span class="som">€ 0,00</span><s></s><small></small></span><span class="afr">Afrekenen</span></div>
-<button class="balkknop weg" type="button">Balk: rood ⇄ zwart</button>
+<button class="balkknop weg" type="button">Balk: rood + geel ⇄</button>
 
 <script>
 const F = '/img/zaak/lucky-poke/';
@@ -423,9 +424,14 @@ document.addEventListener('click', ev => {
   mand.classList.remove('leeg'); knop.classList.remove('weg');
   p.classList.add('tik'); setTimeout(() => p.classList.remove('tik'), 150);
 });
+const balken = [['balk-geel', 'Balk: rood + geel ⇄'], ['', 'Balk: rood + wit ⇄'], ['balk-zwart', 'Balk: zwart ⇄']];
+let balk = 0;
+document.body.classList.add('balk-geel');
 knop.onclick = () => {
-  const zwart = document.body.classList.toggle('balk-zwart');
-  knop.textContent = zwart ? 'Balk: zwart ⇄ rood' : 'Balk: rood ⇄ zwart';
+  document.body.classList.remove('balk-geel', 'balk-zwart');
+  balk = (balk + 1) % balken.length;
+  if (balken[balk][0]) document.body.classList.add(balken[balk][0]);
+  knop.textContent = balken[balk][1];
 };
 </script>
 </body>
