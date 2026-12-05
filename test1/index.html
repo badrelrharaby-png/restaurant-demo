@@ -168,6 +168,19 @@
 
   .info div,.zoek,.cats a,.modus{background:#f4f3f1}
   .pop .foto,.item .foto{background:#f4f3f1}
+
+  /* ---- mandbalk pas na + ; rood alleen voor mand en flitsdeal ---- */
+  .mand{transition:transform .25s ease,opacity .25s ease}
+  .mand.leeg{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+  .mand small:empty{display:none}
+  .bespaar{background:#fff4da;color:#8a5a00}
+  .label.huis{background:#151313;color:#fff}
+  .tabs a.aan{border-color:#151313}
+  body.balk-zwart .mand{background:#151313;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+  body.balk-zwart .mand .afr{background:var(--rood);color:#fff}
+  .balkknop{position:fixed;right:16px;bottom:92px;z-index:41;background:#fff;color:#151313;border:1px solid #e3e1de;border-radius:99px;padding:7px 12px;font-size:12px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:opacity .25s}
+  body.toon-nu .balkknop,.balkknop.weg{opacity:0;pointer-events:none}
+  .plus.tik{transform:scale(1.15);transition:transform .12s}
 </style>
 </head>
 <body>
@@ -272,7 +285,7 @@
   <div class="uitleg">
     <h2>Puur wit</h2><p style="margin-bottom:10px">Alles wit, zoals Uber Eats en DoorDash. Rood alleen voor knoppen en prijzen.</p><h2 style="font-size:15px">Wat is er anders dan nu?</h2>
     <ul>
-      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
+<li><b>Mandbalk</b> verschijnt pas als je op <b>+</b> tikt. Met de knop erboven wissel je tussen een rode en een zwarte balk.</li><li><b>Rood</b> alleen nog voor de mandbalk en de flitsdeal; labels zoals Huisspecialiteit en "bespaar" zijn rustiger.</li>      <li><b>Meest besteld</b> bovenaan met grote foto's en aantal bestellingen.</li>
       <li><b>Sterren en beoordelingen</b> meteen onder de naam en als aparte rij.</li>
       <li><b>Bezorgen of afhalen</b> als knop, levertijd en kosten in drie vakjes.</li>
       <li><b>Flitsdeal</b> zichtbaar op de zaakpagina met aftelklok.</li>
@@ -290,7 +303,8 @@
 
 <div id="nu"><iframe data-src="/#/r/lucky-poke-809f" title="Huidige restopagina"></iframe></div>
 
-<div class="mand"><span class="aantal">2</span><span class="tot">€ 25,48<s>€ 29,98</s><small>Je bespaart € 4,50 met de flitsdeal</small></span><span class="afr">Afrekenen</span></div>
+<div class="mand leeg"><span class="aantal">0</span><span class="tot"><span class="som">€ 0,00</span><s></s><small></small></span><span class="afr">Afrekenen</span></div>
+<button class="balkknop weg" type="button">Balk: rood ⇄ zwart</button>
 
 <script>
 const F = '/img/zaak/lucky-poke/';
@@ -371,6 +385,31 @@ tabs.forEach(a => a.onclick = ev => {
   const s = document.querySelector(a.getAttribute('href'));
   scrollTo({top: s.getBoundingClientRect().top + scrollY - 200, behavior: 'smooth'});
 });
+
+// Mandbalk verschijnt pas na de eerste +; rood of zwart om te vergelijken
+const mand = document.querySelector('.mand'), knop = document.querySelector('.balkknop');
+const geld = t => Number(t.replace(/[^0-9,]/g, '').replace(',', '.')) || 0;
+let stuks = 0, som = 0, voor = 0;
+document.addEventListener('click', ev => {
+  const p = ev.target.closest('.plus');
+  if (!p || document.body.classList.contains('toon-nu')) return;
+  const kaart = p.closest('.item, .pop');
+  const nu = kaart.querySelector('.nieuw'), oud = kaart.querySelector('.oud');
+  const prijsTekst = nu ? nu.textContent : ((kaart.querySelector('.prijs, .prijsrij') || {}).textContent || '€ 3,00');
+  const prijs = geld((prijsTekst.match(/€\s?\d+,\d{2}/) || ['€ 3,00'])[0]);
+  stuks++; som += prijs; voor += oud ? geld(oud.textContent) : prijs;
+  const eu = x => '€ ' + x.toFixed(2).replace('.', ',');
+  mand.querySelector('.aantal').textContent = stuks;
+  mand.querySelector('.som').textContent = eu(som);
+  mand.querySelector('s').textContent = voor - som > 0.004 ? eu(voor) : '';
+  mand.querySelector('small').textContent = voor - som > 0.004 ? 'Je bespaart ' + eu(voor - som) + ' met de flitsdeal' : '';
+  mand.classList.remove('leeg'); knop.classList.remove('weg');
+  p.classList.add('tik'); setTimeout(() => p.classList.remove('tik'), 150);
+});
+knop.onclick = () => {
+  const zwart = document.body.classList.toggle('balk-zwart');
+  knop.textContent = zwart ? 'Balk: zwart ⇄ rood' : 'Balk: rood ⇄ zwart';
+};
 </script>
 </body>
 </html>
