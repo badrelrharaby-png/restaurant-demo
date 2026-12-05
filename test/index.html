@@ -55,7 +55,7 @@
   .deal .tijd{margin-left:auto;background:var(--rood);color:#fff;font-weight:700;font-size:12px;padding:5px 9px;border-radius:99px;white-space:nowrap}
 
   /* plakbalk: zoeken + categorieen */
-  .plak{position:sticky;top:41px;z-index:20;background:var(--donker);padding:12px 0 0;margin-top:14px;border-bottom:1px solid var(--lijn)}
+  .plak{position:sticky;top:41px;z-index:20;background:var(--donker);padding:6px 0 0;margin-top:14px;border-bottom:1px solid var(--lijn)}
   .zoek{margin:0 16px;display:flex;align-items:center;gap:8px;background:var(--kaart);border-radius:99px;padding:10px 14px;color:var(--grijs)}
   .zoek input{flex:1;background:none;border:0;color:var(--creme);font:inherit;outline:none}
   .cats{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
@@ -95,7 +95,7 @@
   .item .tekst{flex:1;min-width:0}
   .item h3{font-size:15.5px;font-weight:600}
   .item p{font-size:13px;color:var(--grijs);line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .item .prijsrij{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14.5px}
+  .item .prijsrij{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:8px;font-size:14.5px}
   .label{font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;background:#2b2412;color:var(--goud)}
   .label.groen{background:#13261a;color:#6fdc8c}
   .item .foto{position:relative;flex:none;width:104px;height:104px;border-radius:12px;overflow:hidden;background:var(--kaart)}
@@ -109,6 +109,20 @@
   .mand .aantal{background:rgba(255,255,255,.2);border-radius:8px;padding:2px 9px}
   .mand .tot{margin-left:auto}
   .mand small{display:block;font-weight:500;font-size:12px;opacity:.85}
+
+  /* tabbladen (Meituan) */
+  .tabs{display:flex;gap:22px;padding:0 16px;margin-bottom:10px;border-bottom:1px solid var(--lijn)}
+  .tabs a{padding:4px 0 10px;font-weight:600;font-size:15px;color:var(--grijs);text-decoration:none;border-bottom:3px solid transparent}
+  .tabs a.aan{color:var(--creme);border-color:var(--goud)}
+  .stats{font-size:12px;color:var(--grijs);margin-top:5px}
+  .stats b{color:#6fdc8c;font-weight:600}
+  .oud{color:var(--grijs);text-decoration:line-through;font-size:13px}
+  .nieuw{color:var(--oranje);font-weight:700}
+  .bespaar{font-size:11px;font-weight:700;color:#fff;background:var(--rood);padding:3px 7px;border-radius:6px}
+  .label.huis{background:var(--rood);color:#fff}
+  .mand .afr{margin-left:auto;background:var(--goud);color:var(--donker);border-radius:11px;padding:9px 14px;font-size:14px}
+  .mand .tot{margin-left:0}
+  .mand .tot s{font-weight:500;font-size:12px;opacity:.75;margin-left:4px}
 
   /* uitleg */
   .uitleg{margin:28px 16px 0;background:var(--kaart);border-radius:16px;padding:16px;font-size:14px;line-height:1.5}
@@ -152,13 +166,14 @@
     <div><b>€ 20,00</b><span>minimum</span></div>
   </div>
 
-  <div class="deal">
+  <div class="deal" id="deals">
     <span class="flits">&#9889;</span>
     <div><b>Flitsdeal: 15% op alle bowls</b><small>Vandaag tussen 14u en 17u</small></div>
     <span class="tijd">nog 1u 24m</span>
   </div>
 
   <div class="plak">
+    <nav class="tabs"><a href="#populair" class="aan">Menu</a><a href="#deals">Deals</a><a href="#reviews">Beoordelingen</a><a href="#info">Info</a></nav>
     <label class="zoek">&#128269;<input placeholder="Zoek in Lucky Poké"></label>
     <nav class="cats">
       <a href="#populair" class="aan">Populair</a>
@@ -216,6 +231,11 @@
     <div class="rij" id="lijst-drinks"></div>
   </section>
 
+  <section id="info">
+    <div class="sectiekop"><h2>Info</h2></div>
+    <div class="item"><div class="tekst"><h3>Adres en openingsuren</h3><p>Hier komen het adres, de openingsuren, allergeneninfo en de gegevens van de zaak.</p></div></div>
+  </section>
+
   <div class="uitleg">
     <h2>Wat is er anders dan nu?</h2>
     <ul>
@@ -226,7 +246,10 @@
       <li><b>Zoeken en categorieën</b> blijven bovenaan staan tijdens het scrollen.</li>
       <li><b>Naam in wit</b> (nu grijs) en <b>+ op de foto</b>, zoals bij de grote apps.</li>
       <li><b>Labels</b> zoals Populair, Pikant en Vegetarisch; uitverkocht staat onderaan.</li>
-      <li><b>Winkelmand</b> als vaste rode balk onderaan.</li>
+      <li><b>Winkelmand</b> als vaste rode balk onderaan, met hoeveel je bespaart.</li>
+      <li><i>Van Meituan:</i> <b>tabbladen</b> Menu, Deals, Beoordelingen en Info.</li>
+      <li><i>Van Meituan:</i> per gerecht <b>"200+ verkocht deze maand"</b> en <b>% tevreden</b>.</li>
+      <li><i>Van Meituan:</i> <b>flitsprijs</b> naast de oude prijs met <b>"bespaar € X"</b>, en het label <b>Huisspecialiteit</b>.</li>
     </ul>
     <p style="margin-top:10px;color:var(--grijs);font-size:13px">Sterren, beoordelingen, aantallen en de flitsdeal zijn voorbeeldcijfers.</p>
   </div>
@@ -234,7 +257,7 @@
 
 <div id="nu"><iframe data-src="/#/r/lucky-poke-809f" title="Huidige restopagina"></iframe></div>
 
-<div class="mand"><span class="aantal">2</span><span>Bekijk winkelmand<small>Lucky Poké · bezorgen</small></span><span class="tot">€ 29,98</span></div>
+<div class="mand"><span class="aantal">2</span><span class="tot">€ 25,48<s>€ 29,98</s><small>Je bespaart € 4,50 met de flitsdeal</small></span><span class="afr">Afrekenen</span></div>
 
 <script>
 const F = '/img/zaak/lucky-poke/';
@@ -264,13 +287,22 @@ const dessert = [
 ];
 const drinks = [['Cola','cola'],['Cola Zero','cola-zero'],['Ice Tea','ice-tea'],['Fanta','fanta'],['Spa','spa'],['Red Bull','redbull']];
 const kleur = l => /Vegan|Vegetarisch/.test(l) ? 'label groen' : 'label';
-const item = ([n,b,p,f,l]) => {
+const euro = x => '€ ' + x.toFixed(2).replace('.', ',');
+const huis = ['Sweet Chicken', 'Classy Zalm'];
+let nr = 0;
+const item = ([n,b,p,f,l], deal) => {
   const uit = l === 'uit';
-  return `<div class="item${uit?' uit':''}"><div class="tekst"><h3>${n}</h3><p>${b}</p><div class="prijsrij">${uit?'<span class="label">Uitverkocht</span>':'€ '+p}${l&&!uit?` <span class="${kleur(l)}">${l==='Pikant'?'&#127798; ':''}${l}</span>`:''}</div></div>${f?`<div class="foto"><img loading="lazy" src="${F+f}.webp" alt=""><span class="plus">+</span></div>`:(uit?'':'<span class="plus" style="position:static;flex:none;align-self:center">+</span>')}</div>`;
+  nr++;
+  const verkocht = [200,150,100,80,60,50,40,30,20][nr % 9], tevreden = 90 + (nr * 7) % 10;
+  const prijs = Number(String(p).replace(',', '.'));
+  const prijsHtml = uit ? '<span class="label">Uitverkocht</span>'
+    : deal ? `<span class="nieuw">${euro(prijs * .85)}</span> <span class="oud">€ ${p}</span> <span class="bespaar">bespaar ${euro(prijs * .15)}</span>`
+    : '€ ' + p;
+  return `<div class="item${uit?' uit':''}"><div class="tekst"><h3>${n}</h3><p>${b}</p>${uit?'':`<div class="stats">${verkocht}+ verkocht deze maand · <b>${tevreden}% tevreden</b></div>`}<div class="prijsrij">${prijsHtml}</div>${(huis.includes(n)||(l&&!uit))?`<div class="prijsrij">${huis.includes(n)?'<span class="label huis">Huisspecialiteit</span>':''}${l&&!uit?`<span class="${kleur(l)}">${l==='Pikant'?'&#127798; ':''}${l}</span>`:''}</div>`:''}</div>${f?`<div class="foto"><img loading="lazy" src="${F+f}.webp" alt=""><span class="plus">+</span></div>`:(uit?'':'<span class="plus" style="position:static;flex:none;align-self:center">+</span>')}</div>`;
 };
-document.getElementById('lijst-bowls').innerHTML = bowls.map(item).join('');
-document.getElementById('lijst-sides').innerHTML = sides.map(item).join('');
-document.getElementById('lijst-dessert').innerHTML = dessert.map(item).join('');
+document.getElementById('lijst-bowls').innerHTML = bowls.map(x => item(x, true)).join('');
+document.getElementById('lijst-sides').innerHTML = sides.map(x => item(x)).join('');
+document.getElementById('lijst-dessert').innerHTML = dessert.map(x => item(x)).join('');
 document.getElementById('lijst-drinks').innerHTML = drinks.map(([n,f]) => `<div class="pop" style="width:118px"><div class="foto"><img loading="lazy" src="${F+f}.webp" alt=""><span class="plus" style="width:30px;height:30px;font-size:19px">+</span></div><h3>${n}</h3></div>`).join('');
 
 // Nieuw / zoals nu
@@ -292,12 +324,19 @@ const io = new IntersectionObserver(es => es.forEach(e => {
     a.classList.toggle('aan', aan);
     if (aan) a.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
   });
-}), {rootMargin: '-160px 0px -60% 0px'});
+}), {rootMargin: '-210px 0px -55% 0px'});
 document.querySelectorAll('section[id]').forEach(s => io.observe(s));
 links.forEach(a => a.onclick = ev => {
   ev.preventDefault();
   const s = document.querySelector(a.getAttribute('href'));
-  scrollTo({top: s.offsetTop - 150, behavior: 'smooth'});
+  scrollTo({top: s.offsetTop - 200, behavior: 'smooth'});
+});
+const tabs = [...document.querySelectorAll('.tabs a')];
+tabs.forEach(a => a.onclick = ev => {
+  ev.preventDefault();
+  tabs.forEach(x => x.classList.toggle('aan', x === a));
+  const s = document.querySelector(a.getAttribute('href'));
+  scrollTo({top: s.getBoundingClientRect().top + scrollY - 200, behavior: 'smooth'});
 });
 </script>
 </body>
