@@ -11,8 +11,8 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlitsFood – binnenkort live</title>
-<meta name="description" content="FlitsFood: eten bestellen bij lokale zaken, met flits deals en cashback. Binnenkort live.">
+<title>FlitsFood: live op 1 januari</title>
+<meta name="description" content="FlitsFood: eten bestellen bij lokale zaken, met flits deals en cashback. Live op 1 januari om 16:00.">
 <link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/nz/logo-icoon-48.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/nz/logo-icoon-192.png?v=2">
@@ -96,6 +96,35 @@
   input { font: inherit; padding: 9px 12px; border: 1px solid #3a3230; background: var(--coal); color: #fff; border-radius: 10px; width: 180px; }
   button { font: 600 14px 'Inter', sans-serif; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--red); color: #fff; cursor: pointer; }
   .fout { color: var(--red2); font-size: 13px; margin-top: 8px; }
+  /* aftelklok */
+  .klok { display: flex; gap: 10px; justify-content: center; margin: 4px 0 30px; }
+  .klok div { min-width: 78px; padding: 12px 6px 10px; border-radius: 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .klok b { display: block; font: 800 clamp(30px, 8vw, 42px)/1 'Poppins', sans-serif; font-variant-numeric: tabular-nums; }
+  .klok span { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .klok.live b { color: var(--gold); }
+  /* keuze klant of restaurant */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); margin-bottom: 14px; }
+  .tabs button { padding: 14px 10px; border-radius: 13px; background: transparent; color: #e6dbd5; font: 700 15px 'Poppins', sans-serif; }
+  .tabs button[aria-selected=true] { background: linear-gradient(100deg, var(--red), var(--red2)); color: #fff; box-shadow: 0 6px 18px rgba(226,19,33,.35); }
+  .tabs button small { display: block; font: 500 12px 'Inter', sans-serif; opacity: .8; margin-top: 2px; }
+  .klant { background: var(--coal); border: 1px solid rgba(255,255,255,.1); border-left: 5px solid var(--gold); border-radius: 16px; padding: 20px 22px; text-align: left; }
+  .klant strong { display: block; font: 700 19px 'Poppins', sans-serif; margin-bottom: 6px; }
+  .klant p { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .klant ul { list-style: none; margin: 14px 0 16px; display: grid; gap: 8px; }
+  .klant li { display: flex; gap: 10px; font-size: 15px; line-height: 1.4; }
+  .klant li b { color: var(--gold); flex: none; width: 18px; text-align: center; }
+  form.inschrijf { display: grid; grid-template-columns: 1fr 120px; gap: 8px; margin: 0; }
+  form.inschrijf input { width: 100%; padding: 12px 14px; font-size: 16px; }
+  form.inschrijf label.ok { grid-column: 1 / -1; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--muted); margin-top: 4px; cursor: pointer; }
+  form.inschrijf label.ok input { width: 18px; height: 18px; flex: none; margin-top: 1px; accent-color: var(--red); padding: 0; }
+  form.inschrijf label.ok a { color: #fff; }
+  form.inschrijf button { grid-column: 1 / -1; padding: 14px 18px; font-size: 16px; background: linear-gradient(100deg, var(--red), var(--red2)); }
+  form.inschrijf button:disabled { opacity: .6; cursor: default; }
+  .melding { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+  .melding.goed { background: rgba(31,157,85,.15); border: 1px solid rgba(31,157,85,.5); }
+  .melding.slecht { background: rgba(226,19,33,.15); border: 1px solid rgba(226,19,33,.5); }
+  .bevestigd { max-width: 600px; margin: 0 auto 18px; }
+  @media (max-width: 420px) { form.inschrijf { grid-template-columns: 1fr; } .klok div { min-width: 0; flex: 1; } }
 </style>
 <script src="/cookies.js"></script>
 </head>
@@ -103,11 +132,37 @@
 <section class="hero">
   <div class="kaart">
     <img class="logo" src="/img/nz/logo.png?v=1" alt="FlitsFood" width="1110" height="312">
-    <div><span class="label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Binnenkort live</span></div>
+    <div><span class="label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Live op 1 januari om 16:00</span></div>
     <h1>Eten bestellen, <em>sneller</em> en voordeliger</h1>
-    <p class="uitleg">FlitsFood brengt je rechtstreeks bij lokale restaurants. Zelfde zaak, zelfde eten, eerlijke prijs.</p>
-    <div class="punten"><span><b>⚡</b> Flits deals</span><span><b>€</b> Cashback op je bestelling</span><span><b>♥</b> Lokale zaken</span></div>
-    <div class="resto">
+    <p class="uitleg">FlitsFood brengt je rechtstreeks bij restaurants uit je buurt, in heel België. Met flits deals en 10% cashback bij elke bestelling.</p>
+    <div class="klok" id="klok" role="timer" aria-label="Tijd tot de start van FlitsFood">
+      <div><b id="kD">--</b><span>dagen</span></div>
+      <div><b id="kU">--</b><span>uren</span></div>
+      <div><b id="kM">--</b><span>min</span></div>
+      <div><b id="kS">--</b><span>sec</span></div>
+    </div>
+    <div class="melding goed bevestigd" id="bevestigd" hidden></div>
+    <div class="tabs" role="tablist" aria-label="Inschrijven">
+      <button type="button" role="tab" id="tabKlant" aria-controls="paneelKlant" aria-selected="true">Ik wil bestellen<small>Klant</small></button>
+      <button type="button" role="tab" id="tabResto" aria-controls="paneelResto" aria-selected="false">Ik heb een restaurant<small>Zaak</small></button>
+    </div>
+    <div class="klant" id="paneelKlant" role="tabpanel" aria-labelledby="tabKlant">
+      <strong>Wees erbij vanaf dag één</strong>
+      <p>Schrijf je in en we laten je meteen weten wanneer FlitsFood start.</p>
+      <ul>
+        <li><b>€</b><span>10% cashback in je wallet, ook bij je eerste bestelling</span></li>
+        <li><b>⚡</b><span>Flits deals: flinke korting zolang de timer loopt</span></li>
+        <li><b>♥</b><span>Rechtstreeks bij lokale zaken, leveren of zelf afhalen</span></li>
+      </ul>
+      <form class="inschrijf" id="inschrijf" novalidate>
+        <input id="iMail" type="email" inputmode="email" autocomplete="email" placeholder="Je e-mailadres" aria-label="E-mailadres" required>
+        <input id="iPc" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" placeholder="Postcode" aria-label="Postcode" required>
+        <label class="ok"><input id="iOk" type="checkbox"> <span>Ja, FlitsFood mag me mailen wanneer het start, met nieuws en acties. Afmelden kan altijd. Lees ons <a href="/privacy/" target="_blank">privacybeleid</a>.</span></label>
+        <button type="submit" id="iKnop">Hou me op de hoogte</button>
+      </form>
+      <div class="melding" id="iMelding" hidden></div>
+    </div>
+    <div class="resto" id="paneelResto" role="tabpanel" aria-labelledby="tabResto" hidden>
       <strong>Heb je een restaurant?</strong>
       <p>Doe mee vanaf de start: €1 per bestelling, geen percentage, geen abonnement. <b style="color:#fff">Gratis aansluiten en geen verplichting.</b></p>
       <div class="resto-knoppen">
@@ -195,6 +250,70 @@
     }
     ['aantal', 'bedrag', 'pTa', 'pUe', 'pDe'].forEach(function (id) { $(id).addEventListener('input', reken); });
     reken();
+  })();
+  (function () {
+    var API = 'https://vbxbtkkbeutmaqcfcotn.supabase.co/rest/v1/rpc/';
+    var KEY = 'sb_publishable_UiRbAIliOFBxLkNiWf7qVw_a2ciV8d3';
+    var $ = function (id) { return document.getElementById(id); };
+    function rpc(fn, body) {
+      return fetch(API + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j && j.message) || 'Er ging iets mis. Probeer opnieuw.'); return j; }); });
+    }
+
+    // Aftelklok tot 1 januari 2027, 16:00 Belgische tijd.
+    var START = Date.parse('2027-01-01T16:00:00+01:00');
+    var twee = function (n) { return (n < 10 ? '0' : '') + n; };
+    function tik() {
+      var s = Math.max(0, Math.floor((START - Date.now()) / 1000));
+      $('kD').textContent = Math.floor(s / 86400);
+      $('kU').textContent = twee(Math.floor(s / 3600) % 24);
+      $('kM').textContent = twee(Math.floor(s / 60) % 60);
+      $('kS').textContent = twee(s % 60);
+      if (!s) $('klok').classList.add('live');
+    }
+    tik(); setInterval(tik, 1000);
+
+    // Keuze klant of restaurant. Wie via de mail aan zaakvoerders komt (?m=...) of #restaurant, ziet meteen het restaurantdeel.
+    function kies(resto) {
+      $('tabKlant').setAttribute('aria-selected', String(!resto));
+      $('tabResto').setAttribute('aria-selected', String(resto));
+      $('paneelKlant').hidden = resto;
+      $('paneelResto').hidden = !resto;
+    }
+    $('tabKlant').onclick = function () { kies(false); };
+    $('tabResto').onclick = function () { kies(true); };
+    var sleutels = function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var r = $('tabResto').getAttribute('aria-selected') !== 'true'; kies(r); $(r ? 'tabResto' : 'tabKlant').focus(); } };
+    $('tabKlant').onkeydown = sleutels; $('tabResto').onkeydown = sleutels;
+    if (/[?&]m=/.test(location.search) || /^#(restaurant|zaak)/.test(location.hash) || (function () { try { return !!localStorage.getItem('ff_m'); } catch (e) { return false; } })()) kies(true);
+
+    // Inschrijven als klant (bevestigingsmail volgt).
+    function melding(tekst, goed) { var m = $('iMelding'); m.textContent = tekst; m.className = 'melding ' + (goed ? 'goed' : 'slecht'); m.hidden = false; }
+    $('inschrijf').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mail = $('iMail').value.trim(), pc = $('iPc').value.replace(/\D/g, '');
+      if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(mail)) return melding('Vul een geldig e-mailadres in.');
+      if (!/^[1-9]\d{3}$/.test(pc)) return melding('Vul je postcode in (4 cijfers).');
+      if (!$('iOk').checked) return melding('Vink aan dat we je mogen mailen, anders kunnen we je niets laten weten.');
+      $('iKnop').disabled = true; $('iKnop').textContent = 'Even geduld…';
+      rpc('wachtlijst_aanmelden', { p_email: mail, p_postcode: pc }).then(function (r) {
+        $('inschrijf').hidden = true;
+        melding(r === 'actief' ? 'Je stond al op de lijst. We laten je weten wanneer we starten!' : 'Bijna klaar! We stuurden je een mail. Klik op de knop in die mail om je inschrijving te bevestigen (kijk ook in je spam).', true);
+      }).catch(function (err) {
+        melding(err.message);
+      }).then(function () { $('iKnop').disabled = false; $('iKnop').textContent = 'Hou me op de hoogte'; });
+    });
+
+    // Bevestigingslink uit de mail: flitsfood.com/#/bevestig/<token>
+    var b = location.hash.match(/^#\/bevestig\/([a-f0-9]{32})/);
+    if (b) {
+      history.replaceState && history.replaceState(null, '', location.pathname + location.search);
+      rpc('marketing_confirm', { p_token: b[1] }).then(function (r) {
+        var m = $('bevestigd');
+        m.textContent = r && r.ok ? 'Bevestigd! Je staat op de lijst. We laten je weten wanneer FlitsFood start.' : 'Deze link werkt niet meer. Schrijf je hieronder gewoon opnieuw in.';
+        m.className = 'melding bevestigd ' + (r && r.ok ? 'goed' : 'slecht');
+        m.hidden = false;
+      }).catch(function () {});
+    }
   })();
   (function () {
     var t = document.getElementById('team'), q = location.search;
