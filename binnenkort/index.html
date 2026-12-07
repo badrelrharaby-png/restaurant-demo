@@ -286,6 +286,14 @@
     $('tabKlant').onkeydown = sleutels; $('tabResto').onkeydown = sleutels;
     if (/[?&]m=/.test(location.search) || /^#(restaurant|zaak)/.test(location.hash) || (function () { try { return !!localStorage.getItem('ff_m'); } catch (e) { return false; } })()) kies(true);
 
+    // Bron van de bezoeker (advertentie, post): flitsfood.com/?ref=fb-cashback of utm_source/utm_campaign.
+    // Eerste bron wordt bewaard, zodat ze ook telt als iemand later rechtstreeks terugkomt.
+    var bron = (function () {
+      var p = new URLSearchParams(location.search), schoon = function (s) { return (s || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40); };
+      var nu = schoon(p.get('ref')) || schoon([p.get('utm_source'), p.get('utm_campaign')].filter(Boolean).join('-'));
+      try { if (nu && !localStorage.getItem('ff_ref')) localStorage.setItem('ff_ref', nu); return localStorage.getItem('ff_ref') || nu; } catch (e) { return nu; }
+    })();
+
     // Inschrijven als klant (bevestigingsmail volgt).
     function melding(tekst, goed) { var m = $('iMelding'); m.textContent = tekst; m.className = 'melding ' + (goed ? 'goed' : 'slecht'); m.hidden = false; }
     $('inschrijf').addEventListener('submit', function (e) {
@@ -295,7 +303,7 @@
       if (!/^[1-9]\d{3}$/.test(pc)) return melding('Vul je postcode in (4 cijfers).');
       if (!$('iOk').checked) return melding('Vink aan dat we je mogen mailen, anders kunnen we je niets laten weten.');
       $('iKnop').disabled = true; $('iKnop').textContent = 'Even geduld…';
-      rpc('wachtlijst_aanmelden', { p_email: mail, p_postcode: pc }).then(function (r) {
+      rpc('wachtlijst_aanmelden', { p_email: mail, p_postcode: pc, p_ref: bron }).then(function (r) {
         $('inschrijf').hidden = true;
         melding(r === 'actief' ? 'Je stond al op de lijst. We laten je weten wanneer we starten!' : 'Bijna klaar! We stuurden je een mail. Klik op de knop in die mail om je inschrijving te bevestigen (kijk ook in je spam).', true);
       }).catch(function (err) {
