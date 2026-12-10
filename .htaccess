@@ -30,3 +30,6 @@ RewriteRule ^ /gate.php [L,QSA]
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+
+# Android-apps op /downloads: juist type, zodat de tablet ze als app herkent.
+AddType application/vnd.android.package-archive .apk
