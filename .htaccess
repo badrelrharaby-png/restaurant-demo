@@ -12,7 +12,7 @@ RewriteCond %{HTTP_HOST} !^(www\.)?flitsfood\.com$ [NC]
 RewriteCond %{REQUEST_URI} !^/(assets|img|fonts|s)/ [NC]
 RewriteCond %{REQUEST_URI} !^/(cookies\.js|favicon\.ico|robots\.txt)$ [NC]
 RewriteRule ^ /s/index.html [L]
-RewriteRule ^(keuken|koerier|eigenaar|partner|beheer|resto|widget|img|binnenkort|aanmelden|teken|video|kennismaking|m|privacy|voorwaarden|test|test1|test2|test3|voorbeeld)(/|$) - [L]
+RewriteRule ^(keuken|koerier|eigenaar|partner|beheer|resto|widget|img|binnenkort|aanmelden|teken|video|kennismaking|m|privacy|voorwaarden|test|test1|test2|test3|voorbeeld|downloads)(/|$) - [L]
 # Eigen websites van zaken: flitsfood.com/s/<naam> (buiten de afscherming).
 RewriteRule ^s/[a-z0-9-]+/?$ /s/index.html [L]
 RewriteRule ^s(/|$) - [L]
