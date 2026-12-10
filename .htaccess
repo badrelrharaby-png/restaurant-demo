@@ -6,6 +6,12 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Eigen domein van een zaak (bv. goldenbite.be, als alias van flitsfood.com bij Hostinger): elke pagina is haar
+# eigen website (/s/index.html leest de zaak uit de domeinnaam). Bestanden (scripts, foto's, fonts) blijven gewoon.
+RewriteCond %{HTTP_HOST} !^(www\.)?flitsfood\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/(assets|img|fonts|s)/ [NC]
+RewriteCond %{REQUEST_URI} !^/(cookies\.js|favicon\.ico|robots\.txt)$ [NC]
+RewriteRule ^ /s/index.html [L]
 RewriteRule ^(keuken|koerier|eigenaar|partner|beheer|resto|widget|img|binnenkort|aanmelden|teken|video|kennismaking|m|privacy|voorwaarden|test|test1|test2|test3|voorbeeld)(/|$) - [L]
 # Eigen websites van zaken: flitsfood.com/s/<naam> (buiten de afscherming).
 RewriteRule ^s/[a-z0-9-]+/?$ /s/index.html [L]
