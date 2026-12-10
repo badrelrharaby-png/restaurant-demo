@@ -33,3 +33,10 @@ RewriteRule ^ /gate.php [L,QSA]
 
 # Android-apps op /downloads: juist type, zodat de tablet ze als app herkent.
 AddType application/vnd.android.package-archive .apk
+
+# Afbeeldingen ook bruikbaar vanuit de apps (logo op de bon wordt in de app omgezet via een canvas).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|png|jpe?g|svg)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>

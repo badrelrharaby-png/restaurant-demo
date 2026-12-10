@@ -59,7 +59,8 @@
 <script>
 (function () {
   // In de app (Capacitor) staan de rollen in submappen naast dit bestand; op de website op /keuken/ enz.
-  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  // De Android-app laadt deze pagina live van flitsfood.com/partner/: dan gelden de gewone webadressen.
+  var native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()) && !/(^|\.)flitsfood\.com$/.test(location.hostname);
   var url = function (r) { return native ? './' + r + '/index.html' : '/' + r + '/'; };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
