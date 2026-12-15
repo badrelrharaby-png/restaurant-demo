@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0806">
+<title>Woods Snackbar · Antwerpen</title>
+<meta name="description" content="Woods Snackbar op de Turnhoutsebaan in Antwerpen. Mitraillettes, durums, kapsalons en verse frieten, elke avond tot diep in de nacht.">
+<link rel="preload" href="bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bebas;src:url(bebas-neue-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(inter-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--zwart:#0a0806;--kool:#14100b;--amber:#ffb300;--gloed:#ff7a00;--room:#f6eee0;--grijs:#a59a88;--lijn:rgba(246,238,224,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--zwart);color:var(--room);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.b{font-family:Bebas,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* vaste lagen */
+#vonken{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.korrel{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:korrel 1s steps(6) infinite}
+@keyframes korrel{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-2%,3%)}80%{transform:translate(4%,-1%)}100%{transform:translate(0,0)}}
+main,footer{position:relative;z-index:1}
+
+/* balk bovenaan */
+.balk{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:max(14px,env(safe-area-inset-top)) clamp(16px,4vw,40px) 14px;color:var(--room);transition:color .3s}
+.balk.licht{color:var(--zwart)}
+.balk .naam{font:400 22px/1 Bebas,sans-serif;letter-spacing:.08em;text-decoration:none;opacity:0;transition:opacity .4s}
+.balk.los .naam{opacity:1}
+.klok{display:flex;align-items:baseline;gap:10px;font:600 10px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.klok b{font:400 24px/1 Bebas,sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:right}
+.klok i{width:7px;height:7px;border-radius:50%;background:currentColor;align-self:center;animation:tik 1.2s steps(2) infinite}
+@keyframes tik{50%{opacity:.15}}
+.voortgang{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--amber);z-index:51}
+
+/* scène 1: neon */
+.intro{height:340vh;position:relative}
+.intro .beeld{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.halo{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(255,122,0,.2),rgba(255,122,0,.05) 45%,transparent 70%);opacity:0;animation:haloaan 2.6s 1.1s forwards}
+@keyframes haloaan{to{opacity:1}}
+.merk{position:relative;display:flex;align-items:center;gap:.035em;font:400 min(29vw,40vh)/.72 Bebas,sans-serif;color:#fff;will-change:transform,opacity;white-space:nowrap}
+.merk span{display:block;opacity:.07;text-shadow:none;animation:aan 2.4s forwards;padding-top:.06em}
+.merk span:nth-child(1){animation-delay:.25s}.merk span:nth-child(4){animation-delay:.9s}.merk span:nth-child(5){animation-delay:.55s}
+.merk .o{position:relative;width:.66em;height:.66em;border-radius:50%;flex:none;opacity:.07;animation:aan 2.4s forwards;
+  box-shadow:0 0 0 .055em #fff;margin:0 .05em}
+.merk .o:nth-child(2){animation-delay:1.25s}.merk .o:nth-child(3){animation-delay:.7s}
+.merk .o img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;animation:draai 60s linear infinite;filter:saturate(1.1) contrast(1.05)}
+.merk .o:nth-child(3) img{animation-direction:reverse}
+.merk .o::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 .12em .02em rgba(0,0,0,.65)}
+@keyframes draai{to{transform:rotate(360deg)}}
+@keyframes aan{0%{opacity:.07}8%{opacity:1}11%{opacity:.07}16%{opacity:.07}19%{opacity:1}24%{opacity:.25}29%{opacity:1}
+  100%{opacity:1;text-shadow:0 0 .04em #fff,0 0 .16em var(--amber),0 0 .5em rgba(255,122,0,.55);filter:drop-shadow(0 0 .12em rgba(255,150,0,.55))}}
+.onder{position:absolute;left:0;right:0;top:calc(50% + min(14vw,19vh));display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:0 20px;will-change:opacity}
+.bord{font:400 clamp(20px,5.2vw,44px)/1 Bebas,sans-serif;letter-spacing:.34em;padding:.42em .9em .34em 1.24em;border:2px solid var(--amber);border-radius:999px;color:var(--amber);
+  box-shadow:0 0 22px rgba(255,150,0,.35),inset 0 0 14px rgba(255,150,0,.22);opacity:0;animation:verschijn .9s 2.2s forwards}
+.sub{font-size:clamp(13px,3.4vw,16px);color:var(--grijs);max-width:34ch;opacity:0;animation:verschijn .9s 2.6s forwards}
+.scrol{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:600 10px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--grijs);
+  display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:verschijn .9s 3.2s forwards}
+.scrol::after{content:"";width:1px;height:38px;background:linear-gradient(var(--amber),transparent);animation:zak 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes zak{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+@keyframes verschijn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scrol{animation-name:verschijn2}
+@keyframes verschijn2{from{opacity:0}to{opacity:1}}
+/* de amberen wereld achter de O */
+.wereld{position:absolute;inset:0;background:var(--amber);color:var(--zwart);clip-path:circle(0px at 50% 50%);display:grid;place-items:center;padding:0 clamp(20px,6vw,90px);will-change:clip-path}
+.wereld h2{font-size:clamp(50px,min(13.5vw,19vh),190px);max-width:min(100%,16ch);text-wrap:balance}
+.wereld h2 span{display:inline-block;opacity:.14;transition:opacity .25s}
+.wereld h2 span.op{opacity:1}
+
+/* amberen vervolg */
+.feiten{background:var(--amber);color:var(--zwart);padding:8vh clamp(20px,6vw,90px) 12vh}
+.feiten ul{list-style:none;display:grid;gap:0;border-top:2px solid var(--zwart);max-width:1100px}
+.feiten li{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,4vw,48px);align-items:baseline;padding:22px 0;border-bottom:2px solid var(--zwart)}
+.feiten .b{font-size:clamp(44px,9vw,104px)}
+.feiten p{font-size:clamp(15px,2.2vw,19px);font-weight:600;max-width:32ch}
+
+/* lopende band */
+.band{background:var(--zwart);border-block:1px solid var(--lijn);overflow:hidden;padding:18px 0}
+.band div{display:flex;gap:42px;width:max-content;animation:loop 38s linear infinite;font:400 clamp(26px,5vw,46px)/1 Bebas,sans-serif;letter-spacing:.06em;color:transparent;-webkit-text-stroke:1px var(--amber)}
+.band div span:nth-child(even){color:var(--amber);-webkit-text-stroke:0}
+@keyframes loop{to{transform:translateX(-50%)}}
+
+/* scène 2: de rol */
+.rol{position:relative}
+.rol .beeld{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.kop{padding:0 clamp(20px,6vw,90px);margin-bottom:clamp(20px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.kop small,.etiket{font:600 11px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+.kop h2{font-size:clamp(44px,9vw,110px);margin-top:12px}
+.teller{font:400 clamp(20px,3vw,30px)/1 Bebas,sans-serif;color:var(--grijs);font-variant-numeric:tabular-nums;white-space:nowrap}
+.teller b{color:var(--room);font-weight:400}
+.spoor{display:flex;gap:clamp(14px,2.4vw,30px);padding:0 clamp(20px,6vw,90px);will-change:transform;width:max-content}
+.kader{position:relative;flex:none;width:min(78vw,460px);height:min(56vh,540px);border-radius:22px;background:linear-gradient(160deg,#1d1710,#0f0c08);border:1px solid var(--lijn);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.kader .nr{position:absolute;top:10px;right:20px;font:400 clamp(110px,22vh,190px)/.9 Bebas,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,179,0,.38)}
+.kader img{position:absolute;top:-9%;left:-11%;width:min(52%,30vh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--zwart),0 0 0 8px var(--amber),0 30px 80px rgba(255,122,0,.3)}
+.kader h3{font-size:clamp(38px,6.4vh,58px);position:relative}
+.kader p{color:var(--grijs);font-size:15px;margin-top:10px;max-width:30ch;position:relative}
+.kader .prijs{margin-top:18px;font:400 30px/1 Bebas,sans-serif;color:var(--amber);position:relative}
+.kader .prijs small{font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--grijs);margin-right:8px}
+.kader::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:80%;background:radial-gradient(closest-side,rgba(255,122,0,.22),transparent);pointer-events:none}
+
+/* de kaart */
+.kaart{padding:14vh clamp(20px,6vw,90px) 12vh;background:linear-gradient(var(--zwart),var(--kool) 30%,var(--zwart))}
+.kaart h2{font-size:clamp(64px,15vw,200px);margin:14px 0 34px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*clamp(20px,6vw,90px));padding:4px clamp(20px,6vw,90px) 18px;position:sticky;top:52px;z-index:5;background:linear-gradient(var(--kool) 70%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:400 20px/1 Bebas,sans-serif;letter-spacing:.08em;padding:13px 18px 10px;border-radius:999px;border:1px solid var(--lijn);color:var(--grijs);transition:.25s;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--amber);border-color:var(--amber);color:var(--zwart);box-shadow:0 0 24px rgba(255,150,0,.4)}
+.bij{color:var(--grijs);font-size:15px;min-height:1.6em;margin:8px 0 6px}
+.lijst{list-style:none;columns:2 340px;column-gap:clamp(30px,6vw,90px);max-width:1200px}
+.lijst li{break-inside:avoid;display:flex;align-items:baseline;gap:12px;padding:15px 0;border-bottom:1px solid var(--lijn);opacity:0;transform:translateY(12px);animation:rij .5s forwards}
+@keyframes rij{to{opacity:1;transform:none}}
+.lijst .n{font-weight:600;font-size:16px}
+.lijst .n em{display:block;font-style:normal;font-weight:400;font-size:13.5px;color:var(--grijs);margin-top:3px}
+.lijst .s{flex:1;border-bottom:1px dotted rgba(246,238,224,.22);transform:translateY(-4px);min-width:20px}
+.lijst .p{font:400 22px/1 Bebas,sans-serif;color:var(--amber);white-space:nowrap;letter-spacing:.03em}
+
+/* info */
+.info{padding:12vh clamp(20px,6vw,90px);display:grid;gap:clamp(40px,7vw,100px);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));border-top:1px solid var(--lijn);background:var(--zwart)}
+.info h2{font-size:clamp(52px,9vw,120px);margin:14px 0 22px}
+.info address{font-style:normal;font-size:18px;line-height:1.6}
+.knop{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:17px 26px 14px;border-radius:999px;background:var(--amber);color:var(--zwart);text-decoration:none;font:400 22px/1 Bebas,sans-serif;letter-spacing:.08em;transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 rgba(255,150,0,0)}
+.knop:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,150,0,.45)}
+.staat{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border-radius:999px;border:1px solid var(--lijn);margin-bottom:20px}
+.staat i{width:8px;height:8px;border-radius:50%;background:#6b6257}
+.staat.open{border-color:rgba(255,179,0,.5);color:var(--amber)}.staat.open i{background:var(--amber);box-shadow:0 0 12px var(--amber);animation:tik 1.6s steps(2) infinite}
+.uren{width:100%;border-collapse:collapse;font-size:16px;max-width:420px}
+.uren td{padding:11px 0;border-bottom:1px solid var(--lijn)}
+.uren td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--grijs)}
+.uren tr.nu td{color:var(--amber)}
+.klein{color:var(--grijs);font-size:13px;margin-top:14px}
+
+footer{padding:34px clamp(20px,6vw,90px) max(34px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;color:var(--grijs);font-size:13px;border-top:1px solid var(--lijn);background:var(--zwart)}
+footer a{color:var(--room)}
+
+.toon{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.toon.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .intro{height:auto}.intro .beeld{position:relative;height:auto;min-height:100svh;display:block;padding-top:22vh}
+  .merk{justify-content:center}.onder{position:relative;top:auto;margin-top:40px}.scrol{display:none}
+  .wereld{position:relative;clip-path:none!important;padding:14vh 24px;margin-top:14vh}.wereld h2 span{opacity:1}
+  .rol{height:auto!important}.rol .beeld{position:relative;height:auto;padding:10vh 0}.spoor{transform:none!important;overflow-x:auto;width:auto}
+  .korrel,#vonken{display:none}.toon{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="vonken" aria-hidden="true"></canvas>
+<div class="korrel" aria-hidden="true"></div>
+<div class="voortgang" id="voortgang" aria-hidden="true"></div>
+
+<header class="balk" id="balk">
+  <a class="naam" href="#top" aria-label="Woods, naar boven">WOODS</a>
+  <div class="klok" title="Een avond bij Woods, van 17 uur tot 2 uur"><i></i><span>Vannacht</span><b id="klok">17:00</b></div>
+</header>
+
+<main id="top">
+  <section class="intro" id="intro" aria-label="Woods Snackbar">
+    <div class="beeld">
+      <div class="halo"></div>
+      <h1 class="merk" id="merk" aria-label="Woods">
+        <span aria-hidden="true">W</span>
+        <i class="o" id="o1" aria-hidden="true"><img src="frietjes.webp" alt="" width="520" height="520"></i>
+        <i class="o" aria-hidden="true"><img src="classic-smash.webp" alt="" width="520" height="520"></i>
+        <span aria-hidden="true">D</span><span aria-hidden="true">S</span>
+      </h1>
+      <div class="onder" id="onder">
+        <div class="bord">Snackbar</div>
+        <p class="sub">Turnhoutsebaan 213 B, Antwerpen. Elke avond open tot diep in de nacht.</p>
+      </div>
+      <div class="scrol" id="scrol">Scrol</div>
+      <div class="wereld" id="wereld">
+        <h2 id="zin" aria-label="Als de stad gaat slapen, gaat onze friteuse aan."></h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="feiten" id="feiten">
+    <ul>
+      <li class="toon"><span class="b">02:00</span><p>Zo laat staan we er nog. Elke avond open vanaf 17 uur, in het weekend tot kwart voor drie.</p></li>
+      <li class="toon"><span class="b">10</span><p>Mitraillettes op de kaart, van hamburger tot lamsvlees. Altijd met frietjes, salade en saus.</p></li>
+      <li class="toon"><span class="b">2140</span><p>Borgerhout. Afhalen aan de Turnhoutsebaan of thuis laten bezorgen.</p></li>
+    </ul>
+  </section>
+
+  <div class="band" aria-hidden="true"><div id="band"></div></div>
+
+  <section class="rol" id="rol" aria-label="Favorieten">
+    <div class="beeld">
+      <div class="kop">
+        <div><small>De favorieten</small><h2>Waar je voor komt</h2></div>
+        <div class="teller"><b id="tel">01</b> / 06</div>
+      </div>
+      <div class="spoor" id="spoor">
+        <article class="kader"><span class="nr">01</span><h3>Kapsalon</h3><p>Met kebab, kipfilet, kefta, lamsvlees, mexicano of vis.</p><div class="prijs"><small>Klein</small>€ 7,00 &nbsp; <small>Groot</small>€ 9,00</div></article>
+        <article class="kader"><img src="classic-smash.webp" alt="" loading="lazy" width="520" height="520"><span class="nr">02</span><h3>Woods speciaal</h3><p>Onze mitraillette met bacon, gehakt, spiegelei en cheddarkaas. Met frietjes, salade en saus.</p><div class="prijs">€ 10,50</div></article>
+        <article class="kader"><span class="nr">03</span><h3>Schotel Mix</h3><p>Kip en kefta op één bord, met salade, frietjes en saus.</p><div class="prijs">€ 14,00</div></article>
+        <article class="kader"><span class="nr">04</span><h3>Durum</h3><p>Acht soorten, van kebab en kipfilet tot lamsvlees.</p><div class="prijs"><small>Vanaf</small>€ 7,00</div></article>
+        <article class="kader"><img src="frietjes.webp" alt="" loading="lazy" width="520" height="520"><span class="nr">05</span><h3>Friet</h3><p>Klein, medium of maxi. Met meer dan twintig sauzen om uit te kiezen.</p><div class="prijs"><small>Vanaf</small>€ 3,20</div></article>
+        <article class="kader"><img src="tiramisu.webp" alt="" loading="lazy" width="520" height="520"><span class="nr">06</span><h3>Tiramisu</h3><p>Speculoos, Oreo, Snickers of Kinder Bueno.</p><div class="prijs">€ 3,50</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kaart" id="kaart">
+    <span class="etiket toon">Alles wat we maken</span>
+    <h2 class="toon">De kaart</h2>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Categorieën"></div>
+    <p class="bij" id="bij"></p>
+    <ul class="lijst" id="lijst"></ul>
+  </section>
+
+  <section class="info" id="info">
+    <div class="toon">
+      <span class="etiket">Kom langs</span>
+      <h2>Hier vind je ons</h2>
+      <address>Woods Snackbar<br>Turnhoutsebaan 213 B<br>2140 Antwerpen</address>
+      <a class="knop" href="https://www.google.com/maps/search/?api=1&query=Woods+Snackbar+Turnhoutsebaan+213+Antwerpen" target="_blank" rel="noopener">Toon de route →</a>
+    </div>
+    <div class="toon">
+      <div class="staat" id="staat"><i></i><span>Even kijken</span></div>
+      <table class="uren" id="uren" aria-label="Openingsuren"></table>
+      <p class="klein">Uren voor bezorging. Op feestdagen kan het anders zijn.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© Woods Snackbar · BTW BE 1029.595.216</span>
+  <span>Voorbeeldontwerp door <a href="https://flitsfood.com/">FlitsFood</a>, nog niet de officiële website.</span>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $ = function(id){ return document.getElementById(id); };
+var klem = function(x,a,b){ return Math.min(b, Math.max(a, x)); };
+var stuk = function(p,a,b){ return klem((p-a)/(b-a),0,1); };
+var zacht = function(t){ return t*t*(3-2*t); };
+
+/* ---------- de kaart ---------- */
+var KAART = [
+ ['Schotels','Met salade, frietjes en saus',[['Schotel Kipfilet',12],['Schotel Kebab',12],['Schotel Kefta',12],['Schotel Lamsvlees',13],['Schotel Mix','14','Kip en kefta']]],
+ ['Mitraillettes','Met frietjes, salade en saus',[['Mitraillette Hamburger',9],['Mitraillette Kebab',9],['Mitraillette Mexicano',9],['Mitraillette Crispyburger',9],['Mitraillette Rundvleeskroket',9],['Mitraillette Longfish',9],['Mitraillette Kefta',9,'Gehakt'],['Mitraillette Kipfilet',9],['Mitraillette Lamsvlees',9],['Mitraillette Woods speciaal',10.5,'Bacon, gehakt, spiegelei en cheddarkaas']]],
+ ['Durums','',[['Durum Kebab',7],['Durum Crispyburger',7],['Durum Hamburger',7],['Durum Mexicano',7],['Durum Vis',7,'Stick of burger'],['Durum Kefta',8,'Gehakt'],['Durum Kipfilet',8],['Durum Lamsvlees',9]]],
+ ['Kapsalon','Klein of groot',[['Kapsalon Kipfilet',[7,9]],['Kapsalon Kefta',[7,9]],['Kapsalon Kebab',[7,9]],['Kapsalon Mexicano',[7,9]],['Kapsalon Lamsvlees',[7,9]],['Kapsalon Vis',[7,9],'Sticks of burgers']]],
+ ['Burgers','',[['Hamburger',3.5],['Crispy',4],['Crispy cheese',4.5],['Cheese',4],['Fish',4],['Fish cheese',4.5],['Kefta',4.5],['Bicky cheese',4.5],['Bicky crispy',4.5],['Bicky crispy cheese',4.8],['Woods speciaal',7,'Gehakt, spiegelei, cheddarkaas en bacon']]],
+ ['Snacks','',[['Kaaskroket',2],['Kipcorn',3],['Bamischijf',3],['Frikandel',2.5],['Mexicano',3],['Frikandel speciaal',3],['Boulet',3],['Boulet speciaal',3.5],['Sitostick',3.5],['Visstick',3.5],["Mini-loempia's",3,'5 stuks'],['Rundvleeskroket',3],['Garnaalkroket',3.5],['Bitterballen',3,'5 stuks'],['Cervela',3],['Cervela speciaal',3.5],['Kiptenders',4.5],['Kipvleugels',3.8],['Kipnuggets',3,'5 stuks'],['Kipboutjes',4]]],
+ ['Frieten','',[['Friet Klein',3.2],['Friet Medium',4.2],['Friet Maxi',5.8]]],
+ ['Sauzen','',[['Mayonaise',1],['Ketchup curry',1],['Ketchup tomaten',1],['Andalousesaus',1],['Mammoetsaus',1],['Joppiesaus',1],['Samuraisaus',1],['Tartaarsaus',1],['Looksaus',1],['Americansaus',1],['Cocktailsaus',1],['Gewone curry',1],['Koude curry',1],['Sambal',1],['Verse tartaar',1.8,'Vers gemaakt'],['Speciaal',1.8,'Met curryketchup of tomatenketchup'],['Pindasaus',2.8],['Warme curry',3],['Oorlog',3.5],['Stoofvleessaus',4],['Stoofvlees',5.5]]],
+ ['Desserts','',[['Tiramisu speculoos',3.5],['Tiramisu Oreo',3.5],['Tiramisu Snickers',3.5],['Tiramisu Kinder Bueno',3.5],['Chocomousse',3.5]]],
+ ['Dranken','',[['Coca-Cola',2],['Coca-Cola Zero',2],['Fanta Orange',2],['Fanta Lemon',2],['Fanta Cassis',2],['Fanta Exotic',2],['Sprite',2],['Ice Tea',2],['Ice Tea Green',2],['Ice Tea Peach',2],['AA Drink',2],['Tropico',2],['Golden Power',2],['Red Bull',2.5],['Plat water',2],['Bruiswater',2],['Capri-Sun',1,'Multivitamin, Orange of Safari']]],
+ ['Warme dranken','',[['Café au lait',3],['Americano',3],['Cappuccino',3],['Lipton',2]]]
+];
+var euro = function(n){ return '€ ' + Number(n).toFixed(2).replace('.', ','); };
+var tabs = $('tabs'), lijst = $('lijst'), bij = $('bij');
+function kies(i){
+  [].forEach.call(tabs.children, function(b,j){ b.setAttribute('aria-selected', j===i); b.tabIndex = j===i?0:-1; });
+  var c = KAART[i]; bij.textContent = c[1];
+  lijst.textContent = '';
+  c[2].forEach(function(g,k){
+    var li = document.createElement('li'); li.style.animationDelay = Math.min(k*28, 420)+'ms';
+    var n = document.createElement('span'); n.className='n'; n.textContent = g[0];
+    if(g[2]){ var e=document.createElement('em'); e.textContent=g[2]; n.appendChild(e); }
+    var s = document.createElement('span'); s.className='s';
+    var p = document.createElement('span'); p.className='p';
+    p.textContent = Array.isArray(g[1]) ? euro(g[1][0])+' / '+euro(g[1][1]) : euro(g[1]);
+    li.appendChild(n); li.appendChild(s); li.appendChild(p); lijst.appendChild(li);
+  });
+}
+KAART.forEach(function(c,i){
+  var b = document.createElement('button'); b.type='button'; b.role='tab'; b.textContent=c[0];
+  b.addEventListener('click', function(){ kies(i); b.scrollIntoView({inline:'center',block:'nearest',behavior:rustig?'auto':'smooth'}); });
+  tabs.appendChild(b);
+});
+tabs.addEventListener('keydown', function(e){
+  var i = [].indexOf.call(tabs.children, document.activeElement); if(i<0) return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ i=(i+(e.key==='ArrowRight'?1:-1)+KAART.length)%KAART.length; tabs.children[i].focus(); tabs.children[i].click(); }
+});
+kies(0);
+
+/* ---------- lopende band ---------- */
+var woorden = ['Kapsalon','Mitraillette','Durum','Schotel','Bicky','Frikandel','Stoofvlees','Tiramisu'];
+var band = $('band'); for(var r=0;r<4;r++) woorden.forEach(function(w){ var s=document.createElement('span'); s.textContent=w; band.appendChild(s); });
+
+/* ---------- de zin achter de O ---------- */
+var zin = $('zin');
+'Als de stad gaat slapen, gaat onze friteuse aan.'.split(' ').forEach(function(w){ var s=document.createElement('span'); s.textContent=w; s.setAttribute('aria-hidden','true'); zin.appendChild(s); zin.appendChild(document.createTextNode(' ')); });
+var zw = zin.querySelectorAll('span');
+
+/* ---------- openingsuren ---------- */
+var UREN = [[17,25],[16,26],[17,26],[17,26],[17,23.75],[17,26],[17,26.75]]; /* zo..za: open, dicht (uur, >24 = na middernacht) */
+var DAG = ['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'];
+var uur = function(u){ u%=24; var h=Math.floor(u), m=Math.round((u-h)*60); return ('0'+h).slice(-2)+':'+('0'+m).slice(-2); };
+(function(){
+  var d = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Brussels'}));
+  var dag = d.getDay(), nu = d.getHours()+d.getMinutes()/60, gisteren=(dag+6)%7;
+  var open = (nu>=UREN[dag][0] && nu<UREN[dag][1]) ? dag : (nu+24<UREN[gisteren][1] ? gisteren : -1);
+  var st = $('staat');
+  if(open>=0){ st.classList.add('open'); st.lastElementChild.textContent = 'Nu open tot '+uur(UREN[open][1]); }
+  else st.lastElementChild.textContent = nu<UREN[dag][0] ? 'Vandaag open om '+uur(UREN[dag][0]) : 'Nu gesloten';
+  var t = $('uren'), vandaag = open>=0?open:dag;
+  [1,2,3,4,5,6,0].forEach(function(i){
+    var tr=t.insertRow(); if(i===vandaag) tr.className='nu';
+    tr.insertCell().textContent=DAG[i]; tr.insertCell().textContent=uur(UREN[i][0])+' tot '+uur(UREN[i][1]);
+  });
+})();
+
+/* ---------- verschijnen ---------- */
+if('IntersectionObserver' in window && !rustig){
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{threshold:.2});
+  [].forEach.call(document.querySelectorAll('.toon'), function(el,i){ el.style.transitionDelay=(i%3)*90+'ms'; io.observe(el); });
+} else [].forEach.call(document.querySelectorAll('.toon'), function(el){ el.classList.add('in'); });
+
+/* ---------- scrolregie ---------- */
+var intro=$('intro'), merk=$('merk'), o1=$('o1'), onder=$('onder'), scrol=$('scrol'), wereld=$('wereld'), balk=$('balk');
+var feiten=$('feiten'), rol=$('rol'), spoor=$('spoor'), tel=$('tel'), klok=$('klok'), voortgang=$('voortgang');
+var W=0,H=0, ox=0, oy=0, orad=0, over=0, bezig=false;
+function meet(){
+  W = innerWidth; H = innerHeight;
+  if(rustig) return;
+  merk.style.transform='none';
+  var m = merk.getBoundingClientRect(), o = o1.getBoundingClientRect();
+  ox = o.left + o.width/2; oy = o.top + o.height/2 - intro.querySelector('.beeld').getBoundingClientRect().top; orad = o.width/2;
+  merk.style.transformOrigin = (ox - m.left)+'px '+(o.top + o.height/2 - m.top)+'px';
+  over = Math.max(0, spoor.scrollWidth - W);
+  rol.style.height = (H + over)+'px';
+  teken();
+}
+function teken(){
+  bezig=false;
+  var y = scrollY, tot = document.documentElement.scrollHeight - H;
+  var g = klem(y/tot,0,1);
+  voortgang.style.transform='scaleX('+g+')';
+  var min = Math.round((17*60 + g*540)/1)%1440; klok.textContent = ('0'+Math.floor(min/60)).slice(-2)+':'+('0'+min%60).slice(-2);
+  balk.classList.toggle('los', y > H*1.6);
+  var fr = feiten.getBoundingClientRect();
+  balk.classList.toggle('licht', (y > (intro.offsetHeight-H)*.5 && fr.top > 40) || (fr.top <= 40 && fr.bottom > 40));
+  if(rustig) return;
+  /* intro: door de O */
+  var p = klem(y/(intro.offsetHeight - H),0,1);
+  if(p<1.02){
+    var z = zacht(stuk(p,.04,.62));
+    var schaal = 1 + z*z*13;
+    merk.style.transform = 'scale('+schaal.toFixed(4)+')';
+    merk.style.opacity = (1 - stuk(p,.5,.66)).toFixed(3);
+    var weg = 1 - stuk(p,0,.12); onder.style.opacity = weg.toFixed(3); scrol.style.opacity = weg.toFixed(3);
+    var gat = zacht(stuk(p,.2,.66));
+    var straal = gat<=0 ? 0 : orad*schaal*.86*Math.min(1,gat*3) + gat*gat*Math.hypot(W,H);
+    wereld.style.clipPath = 'circle('+straal.toFixed(1)+'px at '+ox.toFixed(1)+'px '+oy.toFixed(1)+'px)';
+    var w = stuk(p,.6,.94)*zw.length;
+    for(var i=0;i<zw.length;i++) zw[i].classList.toggle('op', i < w);
+  }
+  /* de rol */
+  var r = rol.getBoundingClientRect();
+  var q = over>0 ? klem(-r.top/over,0,1) : 0;
+  spoor.style.transform = 'translate3d('+(-q*over).toFixed(1)+'px,0,0)';
+  tel.textContent = '0'+(1+Math.min(5, Math.round(q*5)));
+}
+addEventListener('scroll', function(){ if(!bezig){ bezig=true; requestAnimationFrame(teken); } }, {passive:true});
+addEventListener('resize', meet);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(meet);
+addEventListener('load', meet); meet();
+
+/* ---------- vonken ---------- */
+if(!rustig){
+  var c = $('vonken'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio||1, 2), v = [], N = innerWidth<700 ? 46 : 90, zicht = true;
+  function maat(){ c.width = innerWidth*dpr; c.height = innerHeight*dpr; }
+  function nieuw(s, overal){ s.x=Math.random()*c.width; s.y=overal?Math.random()*c.height:c.height+20*dpr; s.r=(.6+Math.random()*1.9)*dpr; s.v=(.25+Math.random()*.95)*dpr; s.f=Math.random()*6.28; s.w=.4+Math.random()*1.3; s.a=.25+Math.random()*.75; s.l=.6+Math.random()*.4; return s; }
+  maat(); for(var i=0;i<N;i++) v.push(nieuw({}, true));
+  addEventListener('resize', maat);
+  document.addEventListener('visibilitychange', function(){ zicht=!document.hidden; if(zicht) requestAnimationFrame(lus); });
+  var t0=0;
+  function lus(t){
+    if(!zicht) return;
+    var dt = Math.min(40, t-t0||16)/16; t0=t;
+    x.clearRect(0,0,c.width,c.height); x.globalCompositeOperation='lighter';
+    for(var i=0;i<v.length;i++){
+      var s=v[i]; s.y -= s.v*dt; s.f += .02*dt; s.x += Math.sin(s.f)*s.w*dpr*.6*dt;
+      var leven = klem(s.y/(c.height*s.l),0,1), a = s.a*leven*(.7+.3*Math.sin(s.f*5));
+      if(s.y < -10 || a<=.005){ nieuw(s,false); continue; }
+      var g = x.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*5);
+      g.addColorStop(0,'rgba(255,214,130,'+a+')'); g.addColorStop(.25,'rgba(255,140,20,'+a*.55+')'); g.addColorStop(1,'rgba(255,90,0,0)');
+      x.fillStyle=g; x.beginPath(); x.arc(s.x,s.y,s.r*5,0,6.2832); x.fill();
+    }
+    requestAnimationFrame(lus);
+  }
+  requestAnimationFrame(lus);
+}
+})();
+</script>
+</body>
+</html>
