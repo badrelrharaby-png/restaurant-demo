@@ -42,7 +42,7 @@ main,footer{position:relative;z-index:1}
 .voortgang{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--amber);z-index:51}
 
 /* scène 1: neon */
-.intro{height:340vh;position:relative}
+.intro{height:190vh;position:relative}
 .intro .beeld{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .halo{position:absolute;left:50%;top:50%;width:140vmax;height:140vmax;transform:translate(-50%,-50%);
   background:radial-gradient(closest-side,rgba(255,122,0,.2),rgba(255,122,0,.05) 45%,transparent 70%);opacity:0;animation:haloaan 2.6s 1.1s forwards}
@@ -91,14 +91,15 @@ main,footer{position:relative;z-index:1}
 
 /* scène 2: de rol */
 .rol{position:relative}
-.rol .beeld{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.rol .beeld{padding:11vh 0 9vh}
 .kop{padding:0 clamp(20px,6vw,90px);margin-bottom:clamp(20px,4vh,44px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
 .kop small,.etiket{font:600 11px/1 Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
 .kop h2{font-size:clamp(44px,9vw,110px);margin-top:12px}
 .teller{font:400 clamp(20px,3vw,30px)/1 Bebas,sans-serif;color:var(--grijs);font-variant-numeric:tabular-nums;white-space:nowrap}
 .teller b{color:var(--room);font-weight:400}
-.spoor{display:flex;gap:clamp(14px,2.4vw,30px);padding:0 clamp(20px,6vw,90px);will-change:transform;width:max-content}
-.kader{position:relative;flex:none;width:min(78vw,460px);height:min(56vh,540px);border-radius:22px;background:linear-gradient(160deg,#1d1710,#0f0c08);border:1px solid var(--lijn);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.spoor{display:flex;gap:clamp(14px,2.4vw,30px);padding:6px clamp(20px,6vw,90px) 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.spoor::-webkit-scrollbar{display:none}
+.kader{scroll-snap-align:center;position:relative;flex:none;width:min(78vw,460px);height:min(56vh,540px);border-radius:22px;background:linear-gradient(160deg,#1d1710,#0f0c08);border:1px solid var(--lijn);padding:26px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .kader .nr{position:absolute;top:10px;right:20px;font:400 clamp(110px,22vh,190px)/.9 Bebas,sans-serif;color:transparent;-webkit-text-stroke:1px rgba(255,179,0,.38)}
 .kader img{position:absolute;top:-9%;left:-11%;width:min(52%,30vh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 0 0 6px var(--zwart),0 0 0 8px var(--amber),0 30px 80px rgba(255,122,0,.3)}
 .kader h3{font-size:clamp(38px,6.4vh,58px);position:relative}
@@ -106,6 +107,8 @@ main,footer{position:relative;z-index:1}
 .kader .prijs{margin-top:18px;font:400 30px/1 Bebas,sans-serif;color:var(--amber);position:relative}
 .kader .prijs small{font:600 11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--grijs);margin-right:8px}
 .kader::before{content:"";position:absolute;inset:auto -30% -55% -30%;height:80%;background:radial-gradient(closest-side,rgba(255,122,0,.22),transparent);pointer-events:none}
+
+@media (min-width:900px){.spoor{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.kader{width:auto;height:380px}.kader img{width:min(40%,150px)}.teller{display:none}}
 
 /* de kaart */
 .kaart{padding:14vh clamp(20px,6vw,90px) 12vh;background:linear-gradient(var(--zwart),var(--kool) 30%,var(--zwart))}
@@ -122,6 +125,36 @@ main,footer{position:relative;z-index:1}
 .lijst .n em{display:block;font-style:normal;font-weight:400;font-size:13.5px;color:var(--grijs);margin-top:3px}
 .lijst .s{flex:1;border-bottom:1px dotted rgba(246,238,224,.22);transform:translateY(-4px);min-width:20px}
 .lijst .p{font:400 22px/1 Bebas,sans-serif;color:var(--amber);white-space:nowrap;letter-spacing:.03em}
+
+.plus{flex:none;width:44px;height:44px;margin:-8px -6px -8px 0;border-radius:50%;border:1px solid rgba(255,179,0,.55);color:var(--amber);font:400 26px/1 Bebas,sans-serif;padding-top:3px;transition:background .2s,color .2s,box-shadow .2s}
+.plus:hover,.plus.tik{background:var(--amber);color:var(--zwart);box-shadow:0 0 22px rgba(255,150,0,.5)}
+.plus.tik{animation:tikje .35s}
+@keyframes tikje{40%{transform:scale(1.25)}}
+.mandbalk{position:fixed;z-index:55;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 28px),460px);display:flex;align-items:center;gap:14px;padding:12px 22px 12px 12px;border-radius:999px;background:var(--amber);color:var(--zwart);font:400 22px/1 Bebas,sans-serif;letter-spacing:.06em;box-shadow:0 12px 44px rgba(255,140,0,.45),0 2px 0 rgba(255,255,255,.35) inset;animation:mandop .45s cubic-bezier(.2,1.3,.4,1)}
+.mandbalk[hidden]{display:none}
+.mandbalk b{margin-left:auto;font-weight:400}
+.mandbalk span:nth-child(2){padding-top:3px}.mandbalk b{padding-top:3px}
+.bol{width:38px;height:38px;border-radius:50%;background:var(--zwart);color:var(--amber);display:grid;place-items:center;padding-top:3px}
+@keyframes mandop{from{transform:translate(-50%,120%)}}
+body.metmand footer{padding-bottom:110px}
+.la{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:86svh;border:0;border-radius:26px 26px 0 0;background:#17120c;color:var(--room);padding:22px clamp(18px,5vw,30px) max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 80px rgba(0,0,0,.6);overflow:auto}
+.la[open]{animation:laop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes laop{from{transform:translateY(40px);opacity:0}}
+.la::backdrop{background:rgba(5,4,3,.72);backdrop-filter:blur(4px)}
+@media (min-width:700px){.la{margin:auto;border-radius:26px}}
+.lakop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.lakop h2{font-size:44px}
+.lakop button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lijn);font-size:24px;line-height:1}
+.regels{list-style:none}
+.regels li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--lijn)}
+.rn{flex:1;font-weight:600}
+.rp{font:400 20px/1 Bebas,sans-serif;color:var(--amber);min-width:4.2em;text-align:right}
+.tel{display:flex;align-items:center;gap:4px}
+.tel button{width:44px;height:44px;border-radius:50%;border:1px solid var(--lijn);font-size:20px}
+.tel b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.som{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 4px;font:400 30px/1 Bebas,sans-serif}
+.som b{font-weight:400;color:var(--amber)}
+.knop.vol{width:100%;justify-content:center;border:0;margin-top:14px}
 
 /* info */
 .info{padding:12vh clamp(20px,6vw,90px);display:grid;gap:clamp(40px,7vw,100px);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));border-top:1px solid var(--lijn);background:var(--zwart)}
@@ -149,7 +182,6 @@ footer a{color:var(--room)}
   .intro{height:auto}.intro .beeld{position:relative;height:auto;min-height:100svh;display:block;padding-top:22vh}
   .merk{justify-content:center}.onder{position:relative;top:auto;margin-top:40px}.scrol{display:none}
   .wereld{position:relative;clip-path:none!important;padding:14vh 24px;margin-top:14vh}.wereld h2 span{opacity:1}
-  .rol{height:auto!important}.rol .beeld{position:relative;height:auto;padding:10vh 0}.spoor{transform:none!important;overflow-x:auto;width:auto}
   .korrel,#vonken{display:none}.toon{opacity:1;transform:none}
 }
 </style>
@@ -235,9 +267,20 @@ footer a{color:var(--room)}
   </section>
 </main>
 
+<button class="mandbalk" id="mandbalk" type="button" hidden aria-label="Bekijk je winkelmandje">
+  <span class="bol" id="mandn">0</span><span>Bekijk mandje</span><b id="mands">€ 0,00</b>
+</button>
+<dialog class="la" id="la" aria-labelledby="latitel">
+  <div class="lakop"><h2 id="latitel">Je mandje</h2><button type="button" id="dicht" aria-label="Sluiten">×</button></div>
+  <ul class="regels" id="regels"></ul>
+  <div class="som"><span>Totaal</span><b id="totaal">€ 0,00</b></div>
+  <button class="knop vol" id="bestel" type="button">Bestellen</button>
+  <p class="klein" id="melding" hidden>Online bestellen opent binnenkort. Kom intussen langs aan de Turnhoutsebaan 213 B.</p>
+</dialog>
+
 <footer>
   <span>© Woods Snackbar · BTW BE 1029.595.216</span>
-  <span>Voorbeeldontwerp door <a href="https://flitsfood.com/">FlitsFood</a>, nog niet de officiële website.</span>
+  <span>Turnhoutsebaan 213 B, 2140 Antwerpen</span>
 </footer>
 
 <script>
@@ -254,7 +297,7 @@ var KAART = [
  ['Schotels','Met salade, frietjes en saus',[['Schotel Kipfilet',12],['Schotel Kebab',12],['Schotel Kefta',12],['Schotel Lamsvlees',13],['Schotel Mix','14','Kip en kefta']]],
  ['Mitraillettes','Met frietjes, salade en saus',[['Mitraillette Hamburger',9],['Mitraillette Kebab',9],['Mitraillette Mexicano',9],['Mitraillette Crispyburger',9],['Mitraillette Rundvleeskroket',9],['Mitraillette Longfish',9],['Mitraillette Kefta',9,'Gehakt'],['Mitraillette Kipfilet',9],['Mitraillette Lamsvlees',9],['Mitraillette Woods speciaal',10.5,'Bacon, gehakt, spiegelei en cheddarkaas']]],
  ['Durums','',[['Durum Kebab',7],['Durum Crispyburger',7],['Durum Hamburger',7],['Durum Mexicano',7],['Durum Vis',7,'Stick of burger'],['Durum Kefta',8,'Gehakt'],['Durum Kipfilet',8],['Durum Lamsvlees',9]]],
- ['Kapsalon','Klein of groot',[['Kapsalon Kipfilet',[7,9]],['Kapsalon Kefta',[7,9]],['Kapsalon Kebab',[7,9]],['Kapsalon Mexicano',[7,9]],['Kapsalon Lamsvlees',[7,9]],['Kapsalon Vis',[7,9],'Sticks of burgers']]],
+ ['Kapsalon','Klein of groot',[].concat.apply([],['Kipfilet','Kefta','Kebab','Mexicano','Lamsvlees','Vis'].map(function(n){var e=n==='Vis'?'Sticks of burgers':undefined;return [['Kapsalon '+n+' klein',7,e],['Kapsalon '+n+' groot',9,e]];}))],
  ['Burgers','',[['Hamburger',3.5],['Crispy',4],['Crispy cheese',4.5],['Cheese',4],['Fish',4],['Fish cheese',4.5],['Kefta',4.5],['Bicky cheese',4.5],['Bicky crispy',4.5],['Bicky crispy cheese',4.8],['Woods speciaal',7,'Gehakt, spiegelei, cheddarkaas en bacon']]],
  ['Snacks','',[['Kaaskroket',2],['Kipcorn',3],['Bamischijf',3],['Frikandel',2.5],['Mexicano',3],['Frikandel speciaal',3],['Boulet',3],['Boulet speciaal',3.5],['Sitostick',3.5],['Visstick',3.5],["Mini-loempia's",3,'5 stuks'],['Rundvleeskroket',3],['Garnaalkroket',3.5],['Bitterballen',3,'5 stuks'],['Cervela',3],['Cervela speciaal',3.5],['Kiptenders',4.5],['Kipvleugels',3.8],['Kipnuggets',3,'5 stuks'],['Kipboutjes',4]]],
  ['Frieten','',[['Friet Klein',3.2],['Friet Medium',4.2],['Friet Maxi',5.8]]],
@@ -275,8 +318,10 @@ function kies(i){
     if(g[2]){ var e=document.createElement('em'); e.textContent=g[2]; n.appendChild(e); }
     var s = document.createElement('span'); s.className='s';
     var p = document.createElement('span'); p.className='p';
-    p.textContent = Array.isArray(g[1]) ? euro(g[1][0])+' / '+euro(g[1][1]) : euro(g[1]);
-    li.appendChild(n); li.appendChild(s); li.appendChild(p); lijst.appendChild(li);
+    p.textContent = euro(g[1]);
+    var k = document.createElement('button'); k.type='button'; k.className='plus'; k.textContent='+'; k.setAttribute('aria-label', g[0]+' in het winkelmandje');
+    k.addEventListener('click', function(){ erbij(g[0], Number(g[1])); k.classList.remove('tik'); void k.offsetWidth; k.classList.add('tik'); setTimeout(function(){ k.classList.remove('tik'); }, 700); });
+    li.appendChild(n); li.appendChild(s); li.appendChild(p); li.appendChild(k); lijst.appendChild(li);
   });
 }
 KAART.forEach(function(c,i){
@@ -289,6 +334,37 @@ tabs.addEventListener('keydown', function(e){
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ i=(i+(e.key==='ArrowRight'?1:-1)+KAART.length)%KAART.length; tabs.children[i].focus(); tabs.children[i].click(); }
 });
 kies(0);
+
+/* ---------- winkelmandje ---------- */
+var mand = {}; try{ mand = JSON.parse(localStorage.getItem('woods-mand')||'{}')||{}; }catch(e){}
+var mandbalk=$('mandbalk'), la=$('la'), regels=$('regels');
+function erbij(naam, prijs, n){
+  var m = mand[naam] || (mand[naam] = {p:prijs, n:0}); m.n += (n===undefined?1:n); if(m.n<=0) delete mand[naam];
+  try{ localStorage.setItem('woods-mand', JSON.stringify(mand)); }catch(e){}
+  toonMand();
+}
+function toonMand(){
+  var namen = Object.keys(mand), aantal=0, som=0;
+  namen.forEach(function(k){ aantal+=mand[k].n; som+=mand[k].n*mand[k].p; });
+  mandbalk.hidden = !aantal; document.body.classList.toggle('metmand', !!aantal);
+  $('mandn').textContent = aantal; $('mands').textContent = euro(som); $('totaal').textContent = euro(som);
+  regels.textContent='';
+  namen.forEach(function(k){
+    var li=document.createElement('li'), a=document.createElement('span'), t=document.createElement('div'), min=document.createElement('button'), q=document.createElement('b'), plus=document.createElement('button'), pr=document.createElement('span');
+    a.className='rn'; a.textContent=k; t.className='tel';
+    min.type=plus.type='button'; min.textContent='\u2212'; plus.textContent='+'; q.textContent=mand[k].n;
+    min.setAttribute('aria-label','Eentje minder '+k); plus.setAttribute('aria-label','Eentje meer '+k);
+    min.onclick=function(){ erbij(k, mand[k].p, -1); }; plus.onclick=function(){ erbij(k, mand[k].p, 1); };
+    pr.className='rp'; pr.textContent=euro(mand[k].n*mand[k].p);
+    t.appendChild(min); t.appendChild(q); t.appendChild(plus); li.appendChild(a); li.appendChild(t); li.appendChild(pr); regels.appendChild(li);
+  });
+  if(!aantal && la.open) la.close();
+}
+mandbalk.addEventListener('click', function(){ $('melding').hidden=true; la.showModal(); });
+$('dicht').addEventListener('click', function(){ la.close(); });
+la.addEventListener('click', function(e){ if(e.target===la) la.close(); });
+$('bestel').addEventListener('click', function(){ $('melding').hidden=false; });
+toonMand();
 
 /* ---------- lopende band ---------- */
 var woorden = ['Kapsalon','Mitraillette','Durum','Schotel','Bicky','Frikandel','Stoofvlees','Tiramisu'];
@@ -334,8 +410,6 @@ function meet(){
   var m = merk.getBoundingClientRect(), o = o1.getBoundingClientRect();
   ox = o.left + o.width/2; oy = o.top + o.height/2 - intro.querySelector('.beeld').getBoundingClientRect().top; orad = o.width/2;
   merk.style.transformOrigin = (ox - m.left)+'px '+(o.top + o.height/2 - m.top)+'px';
-  over = Math.max(0, spoor.scrollWidth - W);
-  rol.style.height = (H + over)+'px';
   teken();
 }
 function teken(){
@@ -351,7 +425,7 @@ function teken(){
   /* intro: door de O */
   var p = klem(y/(intro.offsetHeight - H),0,1);
   if(p<1.02){
-    var z = zacht(stuk(p,.04,.62));
+    var z = zacht(stuk(p,.02,.62));
     var schaal = 1 + z*z*13;
     merk.style.transform = 'scale('+schaal.toFixed(4)+')';
     merk.style.opacity = (1 - stuk(p,.5,.66)).toFixed(3);
@@ -362,12 +436,8 @@ function teken(){
     var w = stuk(p,.6,.94)*zw.length;
     for(var i=0;i<zw.length;i++) zw[i].classList.toggle('op', i < w);
   }
-  /* de rol */
-  var r = rol.getBoundingClientRect();
-  var q = over>0 ? klem(-r.top/over,0,1) : 0;
-  spoor.style.transform = 'translate3d('+(-q*over).toFixed(1)+'px,0,0)';
-  tel.textContent = '0'+(1+Math.min(5, Math.round(q*5)));
 }
+spoor.addEventListener('scroll', function(){ var k=spoor.children[1].offsetLeft-spoor.children[0].offsetLeft; tel.textContent='0'+(1+Math.min(5,Math.round(spoor.scrollLeft/k))); }, {passive:true});
 addEventListener('scroll', function(){ if(!bezig){ bezig=true; requestAnimationFrame(teken); } }, {passive:true});
 addEventListener('resize', meet);
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(meet);
