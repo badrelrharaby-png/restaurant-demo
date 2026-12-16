@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FlitsFood · Eigen websites en online bestellen voor horeca in België</title>
+<title>FlitsFood Studio · Marketing voor horeca in België</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="FlitsFood bouwt eigen websites met online bestellen voor horecazaken in België. Zonder commissie per bestelling.">
+<meta name="description" content="FlitsFood Studio maakt reels, foodfoto's, posts en advertenties voor horecazaken in België, en meet wat het oplevert in bestellingen.">
 <link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/flitsfood/basis.css?v=3" rel="stylesheet">
+<link href="/flitsfood/basis.css?v=4" rel="stylesheet">
 <style>
 /* Versie 2: helder. Wit, veel lucht, een sierlijke kopletter en één rood accent. Bovenaan een venster dat onze sites toont. */
 :root { --pk-lijn: #e7e2db; --pk-kop: 400 2rem/1 'Instrument Serif', Georgia, serif; --pk-top-bg: #16120f; --pk-top-schaduw: 0 30px 70px rgba(22, 18, 15, 0.25); --wit: #fff; --zacht: #f6f4f0; --ink: #16120f; --grijs: #6b635d; --rood: #e21321; --lijn: #e7e2db; --rand: clamp(20px, 5vw, 72px); --max: 1220px; }
@@ -54,7 +54,7 @@ header nav a:hover { color: var(--ink); }
 section { padding: clamp(70px, 10vw, 130px) 0; }
 .kop { display: grid; gap: 18px; justify-items: start; max-width: 780px; margin-bottom: clamp(34px, 5vw, 60px); }
 .kop p { color: var(--grijs); font-size: 1.1rem; }
-[data-troeven] { display: grid; gap: 0; border-block: 1px solid var(--lijn); }
+:is([data-troeven], [data-meten]) { display: grid; gap: 0; border-block: 1px solid var(--lijn); }
 .t { padding: 28px 0; border-bottom: 1px solid var(--lijn); }
 .t h3 { font: 400 1.7rem/1.1 'Instrument Serif', serif; margin-bottom: 8px; }
 .t p { color: var(--grijs); font-size: 0.96rem; }
@@ -99,7 +99,7 @@ footer { border-top: 1px solid var(--lijn); padding: 26px 0 78px; color: var(--g
 footer .binnen { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; }
 footer a { text-decoration: none; }
 @media (min-width: 700px) {
-  [data-troeven] { grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
+  :is([data-troeven], [data-meten]) { grid-template-columns: repeat(2, 1fr); column-gap: 40px; }
   [data-diensten] { grid-template-columns: repeat(2, 1fr); }
   [data-werk] { grid-template-columns: repeat(2, 1fr); }
   [data-stappen] { grid-template-columns: repeat(2, 1fr); }
@@ -107,7 +107,7 @@ footer a { text-decoration: none; }
 }
 @media (min-width: 1040px) {
   header nav { display: flex; }
-  [data-troeven] { grid-template-columns: repeat(4, 1fr); }
+  :is([data-troeven], [data-meten]) { grid-template-columns: repeat(4, 1fr); }
   .t { border-bottom: 0; padding-right: 10px; }
   [data-diensten] { grid-template-columns: repeat(4, 1fr); }
   [data-stappen] { grid-template-columns: repeat(4, 1fr); }
@@ -116,19 +116,19 @@ footer a { text-decoration: none; }
 </head>
 <body data-versie="2">
 <header id="kop"><div class="binnen">
-  <a class="logo" href="/flitsfood2/" aria-label="FlitsFood"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e21321"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#lg)"/><g fill="#fff"><rect x="47" y="13" width="6" height="22" rx="3"/><rect x="57" y="13" width="6" height="22" rx="3"/><rect x="67" y="13" width="6" height="22" rx="3"/><path d="M45 30h30v4a8 8 0 0 1-3 6L60 52h13L36 89l9-29H31z"/></g></svg><span><b>Flits</b><i>Food</i></span></a>
-  <nav aria-label="Hoofdmenu"><a href="#diensten">Diensten</a><a href="#werk">Ons werk</a><a href="#werkwijze">Werkwijze</a><a href="#prijzen">Prijzen</a></nav>
-  <a class="knop klein" href="/kennismaking/">Plan een kennismaking</a>
+  <a class="logo" href="/flitsfood2/" aria-label="FlitsFood Studio"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e21321"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#lg)"/><g fill="#fff"><rect x="47" y="13" width="6" height="22" rx="3"/><rect x="57" y="13" width="6" height="22" rx="3"/><rect x="67" y="13" width="6" height="22" rx="3"/><path d="M45 30h30v4a8 8 0 0 1-3 6L60 52h13L36 89l9-29H31z"/></g></svg><span><b>Flits</b><i>Food</i><u>Studio</u></span></a>
+  <nav aria-label="Hoofdmenu"><a href="#diensten">Diensten</a><a href="#meten">Meten</a><a href="#werk">Ontwerpen</a><a href="#werkwijze">Werkwijze</a><a href="#prijzen">Prijzen</a></nav>
+  <a class="knop klein" href="/kennismaking/"><span class="lang">Plan een kennismaking</span><span class="kort">Kennismaking</span></a>
 </div></header>
 
 <main>
 <section class="hero">
   <div class="binnen">
-    <span class="oog">Voor horecazaken in België</span>
-    <h1>Een eigen website voor je zaak. <em>Met bestellen erin.</em></h1>
-    <p>FlitsFood ontwerpt je site, zet je kaart online en laat klanten rechtstreeks bij jou bestellen. Onder jouw naam en zonder commissie per bestelling.</p>
+    <span class="oog">FlitsFood Studio · marketing voor horeca in België</span>
+    <h1>Marketing die je terugziet <em>in je bestellingen.</em></h1>
+    <p>FlitsFood Studio maakt de reels, foto's en posts van je zaak en stuurt klanten naar je eigen bestelpagina. Elke maand zie je wat het opleverde: in bestellingen, niet in likes.</p>
     <div class="knoppen"><a class="knop" href="/kennismaking/">Plan een kennismaking <span aria-hidden="true">→</span></a><a class="knop open" href="#werk">Bekijk ons werk</a></div>
-    <div class="venster" aria-label="Voorbeelden van websites die we maakten">
+    <div class="venster" aria-label="Voorbeelden van websites die we ontwierpen">
       <div class="venster-kop"><i></i><span id="adres">jouwzaak.be</span></div>
       <div class="dia" id="dia"></div>
     </div>
@@ -139,12 +139,17 @@ footer a { text-decoration: none; }
 <section style="padding-block:clamp(40px,6vw,70px)"><div class="binnen"><div data-troeven></div></div></section>
 
 <section class="zacht" id="diensten"><div class="binnen">
-  <div class="kop"><span class="oog" data-toon>Wat we doen</span><h2 data-toon>Alles wat je zaak online <em>nodig heeft</em></h2><p data-toon>Van het eerste ontwerp tot de sticker op je toonbank. Je kiest wat je nodig hebt, wij maken het in orde.</p></div>
+  <div class="kop"><span class="oog" data-toon>Wat we doen</span><h2 data-toon>Alles wat je zaak online <em>nodig heeft</em></h2><p data-toon>Van de opname in je keuken tot de post op Instagram. Wij maken het, plannen het in en volgen op wat het oplevert.</p></div>
   <div data-diensten></div>
 </div></section>
 
+<section id="meten" style="padding-bottom:0"><div class="binnen">
+  <div class="kop"><span class="oog" data-toon>Zo meten we</span><h2 data-toon>Cijfers, <em>geen gevoel</em></h2><p data-toon>In Groei en Premium krijg je elke maand een rapport. Bestellingen meten we met het FlitsFood-bestelsysteem. Werk je daar niet mee, dan rapporteren we bereik, kliks en Google-cijfers.</p></div>
+  <div data-meten></div>
+</div></section>
+
 <section id="werk"><div class="binnen">
-  <div class="kop"><span class="oog" data-toon>Ons werk</span><h2 data-toon>Elke zaak <em>een eigen stijl</em></h2><p data-toon>Een snackbar is geen steakhouse. Daarom maken we elk ontwerp voor één zaak. Draai aan het wiel en tik op een voorbeeld om de site te openen.</p></div>
+  <div class="kop"><span class="oog" data-toon>Uit onze studio</span><h2 data-toon>Elke zaak <em>een eigen stijl</em></h2><p data-toon>Een snackbar is geen steakhouse. Dit zijn sites die we voor horecazaken ontwierpen, elk in een eigen stijl. Draai aan het wiel en tik op een voorbeeld om de site te openen.</p></div>
 </div>
   <div data-wiel style="--pol-bg:#fff;--pol-r:14px;--pol-schaduw:0 0 0 1px var(--lijn), 0 24px 60px rgba(22,18,15,.12);--pol-font:600 .78rem/1.2 'InterV',sans-serif;--pol-spatie:.04em"></div>
   <p class="wiel-tip" aria-hidden="true">Sleep om te draaien</p>
@@ -156,7 +161,7 @@ footer a { text-decoration: none; }
 </div></section>
 
 <section id="prijzen"><div class="binnen">
-  <div class="kop"><span class="oog" data-toon>Prijzen</span><h2 data-toon>Sociale media, <em>voor een vaste prijs</em></h2><p data-toon>Posts, stories, reels en foodfoto's voor je zaak, elke maand opnieuw. Je kiest een pakket en weet vooraf wat je betaalt.</p></div>
+  <div class="kop"><span class="oog" data-toon>Prijzen</span><h2 data-toon>Sociale media, <em>voor een vaste prijs</em></h2><p data-toon>Een vast bedrag per maand en geen percentage op je omzet. Je kiest een pakket en weet vooraf wat je krijgt.</p></div>
   <div class="pk-rij" data-pakketten></div>
   <div class="ex"><h3>Losse diensten</h3><dl data-extras></dl></div>
   <ul class="vw" data-voorwaarden></ul>
@@ -164,12 +169,12 @@ footer a { text-decoration: none; }
 
 <section class="slot" style="padding-top:0"><div class="binnen"><div class="vak" data-toon>
   <h2>Zullen we <em>kennismaken?</em></h2>
-  <p>Een kwartiertje is genoeg. We komen langs of bellen je, en tonen hoe jouw zaak er online kan uitzien.</p>
+  <p>Een kwartiertje is genoeg. We komen langs of bellen je, en bekijken samen wat voor jouw zaak het meeste oplevert.</p>
   <a class="knop" href="/kennismaking/">Plan een kennismaking <span aria-hidden="true">→</span></a>
 </div></div></section>
 </main>
-<footer><div class="binnen"><span>© 2026 FlitsFood, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></div></footer>
-<script src="/flitsfood/inhoud.js?v=3"></script>
+<footer><div class="binnen"><span>© 2026 FlitsFood Studio, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></div></footer>
+<script src="/flitsfood/inhoud.js?v=4"></script>
 <script>
 FF.teken();
 // Het venster bovenaan toont om beurten onze sites; een tik op een naam kiest er één.
