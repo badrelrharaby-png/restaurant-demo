@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlitsFood · Eigen websites en online bestellen voor horeca in België</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="FlitsFood bouwt eigen websites met online bestellen voor horecazaken in België. Zonder commissie per bestelling.">
+<link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
+<link rel="shortcut icon" href="/favicon.ico">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<link href="/flitsfood/basis.css" rel="stylesheet">
+<style>
+/* Versie 1: filmisch. Bijna zwart, een muur van onze websites die traag voorbijschuift, rood licht en grote smalle letters. */
+:root { --zw: #0a0808; --kool: #141010; --ink: #f4efe9; --grijs: #9d928b; --rood: #e21321; --vuur: #ff4a2e; --goud: #ffb627; --lijn: rgba(244, 239, 233, 0.13); --rand: clamp(20px, 5vw, 80px); }
+body { background: var(--zw); color: var(--ink); font: 400 17px/1.6 'InterV', 'Inter', system-ui, sans-serif; }
+h1, h2 { font-family: 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 64%; font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.015em; }
+h2 { font-size: clamp(3.2rem, 11vw, 9.5rem); }
+h2 em, h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--vuur); }
+.oog { display: inline-flex; align-items: center; gap: 12px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink); }
+.oog::before { content: ''; width: 34px; height: 2px; background: var(--rood); }
+.knop { display: inline-flex; align-items: center; gap: 12px; padding: 17px 28px; border-radius: 999px; background: linear-gradient(100deg, var(--rood), var(--vuur)); color: #fff; font-weight: 700; font-size: 0.98rem; text-decoration: none; box-shadow: 0 14px 50px rgba(226, 19, 33, 0.45); transition: transform 0.25s, box-shadow 0.25s; }
+.knop:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(226, 19, 33, 0.6); }
+.knop.open { background: none; box-shadow: inset 0 0 0 1px rgba(244, 239, 233, 0.4); }
+.knop.open:hover { box-shadow: inset 0 0 0 1px #fff; }
+.knop.klein { padding: 11px 18px; font-size: 0.86rem; box-shadow: none; }
+.korrel { position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: 0.08; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: korrel 0.9s steps(5) infinite; }
+@keyframes korrel { 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -4%); } 60% { transform: translate(-4%, -2%); } 80% { transform: translate(3%, 3%); } }
+
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 60; display: flex; align-items: center; gap: 26px; padding: 14px var(--rand); transition: background 0.4s; }
+header.los { background: rgba(10, 8, 8, 0.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--lijn); }
+header .logo { margin-right: auto; }
+header nav { display: none; gap: 30px; }
+header nav a { font-size: 0.86rem; font-weight: 500; text-decoration: none; opacity: 0.8; }
+header nav a:hover { opacity: 1; }
+
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; padding: 120px var(--rand) clamp(40px, 7vh, 80px); }
+.muur { position: absolute; z-index: -3; top: -30%; right: -18%; width: min(1500px, 150vw); display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; transform: perspective(1600px) rotateX(24deg) rotateY(-18deg) rotateZ(8deg); transform-origin: 70% 40%; opacity: 0; transition: opacity 1.6s 0.2s; }
+.klaar .muur { opacity: 1; }
+.muur div { display: grid; gap: 22px; align-content: start; animation: schuif 60s linear infinite; }
+.muur div:nth-child(2) { animation-direction: reverse; animation-duration: 74s; }
+.muur div:nth-child(3) { animation-duration: 88s; }
+.muur img { width: 100%; border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+@keyframes schuif { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 60% at 85% 20%, transparent, rgba(10, 8, 8, 0.55) 70%), linear-gradient(90deg, var(--zw) 8%, rgba(10, 8, 8, 0.82) 38%, rgba(10, 8, 8, 0.2) 75%), linear-gradient(0deg, var(--zw) 2%, transparent 40%, rgba(10, 8, 8, 0.7)); }
+.hero::after { content: ''; position: absolute; z-index: -1; left: -10%; bottom: -30%; width: 70vw; height: 70vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 19, 33, 0.36), transparent); mix-blend-mode: screen; animation: gloed 7s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes gloed { to { transform: translate(8%, -6%) scale(1.12); opacity: 0.7; } }
+.hero-t { display: grid; gap: clamp(18px, 2.6vh, 30px); justify-items: start; }
+h1 { font-size: clamp(3rem, 11.4vw, 10.4rem); white-space: nowrap; }
+h1 span { display: block; overflow: hidden; padding-top: 0.06em; }
+h1 span > i { display: block; font-style: normal; transform: translateY(110%); }
+.klaar h1 span > i { animation: op 1.1s cubic-bezier(0.16, 0.8, 0.2, 1) forwards; }
+.klaar h1 span:nth-child(2) > i { animation-delay: 0.12s; }
+.klaar h1 span:nth-child(3) > i { animation-delay: 0.24s; }
+@keyframes op { to { transform: none; } }
+.hero p { max-width: 34em; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: rgba(244, 239, 233, 0.84); }
+.knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-t > *:not(h1) { opacity: 0; transform: translateY(16px); transition: opacity 1s 0.7s, transform 1s 0.7s; }
+.klaar .hero-t > * { opacity: 1; transform: none; }
+
+.lint { overflow: hidden; padding: 20px 0; border-block: 1px solid var(--lijn); }
+.lint div { display: flex; width: max-content; animation: lint 70s linear infinite; }
+.lint span { display: flex; align-items: center; font: 800 clamp(1.5rem, 3vw, 2.4rem)/1 'Archivo', sans-serif; font-stretch: 64%; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgba(244, 239, 233, 0.6); }
+.lint span::after { content: ''; width: 9px; height: 9px; margin: 0 28px; background: var(--rood); border-radius: 50%; }
+@keyframes lint { to { transform: translateX(-33.333%); } }
+
+section { padding: clamp(80px, 12vw, 170px) var(--rand); }
+.kop { display: grid; gap: 20px; justify-items: start; margin-bottom: clamp(36px, 6vw, 80px); }
+.kop p { max-width: 34em; color: var(--grijs); font-size: 1.1rem; }
+.zin { font: 700 clamp(2rem, 5.6vw, 5rem)/1 'Archivo', sans-serif; font-stretch: 70%; text-transform: uppercase; letter-spacing: -0.01em; max-width: 20em; }
+.zin b { color: var(--vuur); font-weight: 700; }
+
+[data-diensten] { display: grid; border-top: 1px solid var(--lijn); }
+.d { position: relative; display: grid; grid-template-columns: 3.2em 1fr; gap: 6px 14px; align-items: start; padding: 30px 0; border-bottom: 1px solid var(--lijn); transition: padding 0.4s, background 0.4s, opacity 0.8s, transform 0.8s; }
+.d:hover { padding-left: 16px; background: linear-gradient(90deg, rgba(226, 19, 33, 0.14), transparent 70%); }
+.d-nr { font: 600 0.8rem/1 'InterV', sans-serif; letter-spacing: 0.1em; color: var(--vuur); padding-top: 0.9em; }
+.d-ico { display: none; }
+.d h3 { font: 800 clamp(1.9rem, 3.4vw, 3rem)/0.95 'Archivo', sans-serif; font-stretch: 66%; text-transform: uppercase; }
+.d em { display: block; margin-top: 8px; font-style: normal; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--goud); }
+.d p { margin-top: 10px; max-width: 34em; color: var(--grijs); }
+
+.werk { padding-inline: 0; overflow: hidden; }
+.werk .kop { padding: 0 var(--rand); }
+[data-werk] { display: flex; gap: clamp(16px, 2vw, 30px); padding: 10px var(--rand) 30px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--rand); scrollbar-width: none; }
+[data-werk]::-webkit-scrollbar { display: none; }
+.w { flex: none; width: min(84vw, 760px); scroll-snap-align: start; text-decoration: none; display: grid; gap: 16px; }
+.w figure { overflow: hidden; border-radius: 16px; box-shadow: 0 0 0 1px var(--lijn), 0 40px 90px rgba(0, 0, 0, 0.55); }
+.w img { width: 100%; transition: transform 1.2s cubic-bezier(0.16, 0.8, 0.2, 1); }
+.w:hover img { transform: scale(1.05); }
+.w-t { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: baseline; }
+.w-t b { font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1 'Archivo', sans-serif; font-stretch: 66%; text-transform: uppercase; }
+.w-t span { grid-column: 1; color: var(--grijs); font-size: 0.92rem; }
+.w-t em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--lijn); white-space: nowrap; }
+.veeg { padding: 0 var(--rand); color: var(--grijs); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+[data-troeven] { display: grid; gap: 1px; background: var(--lijn); border: 1px solid var(--lijn); }
+.t { padding: clamp(24px, 3vw, 40px); background: var(--zw); }
+.t h3 { font: 800 1.9rem/1 'Archivo', sans-serif; font-stretch: 66%; text-transform: uppercase; margin-bottom: 12px; }
+.t p { color: var(--grijs); }
+
+[data-stappen] { display: grid; gap: 34px; counter-reset: s; }
+.s-nr { display: block; font: 800 clamp(5rem, 9vw, 8rem)/0.8 'Archivo', sans-serif; font-stretch: 62%; color: transparent; -webkit-text-stroke: 1.5px var(--vuur); margin-bottom: 16px; }
+.s h3 { font: 800 1.9rem/1 'Archivo', sans-serif; font-stretch: 66%; text-transform: uppercase; margin-bottom: 10px; }
+.s p { color: var(--grijs); max-width: 24em; }
+
+.prijs { padding-block: clamp(50px, 7vw, 90px); background: var(--kool); border-block: 1px solid var(--lijn); display: grid; gap: 18px; justify-items: start; }
+.prijs h2 { font-size: clamp(2.4rem, 6vw, 5rem); }
+.prijs p { color: var(--grijs); max-width: 36em; }
+.prijs small { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px dashed rgba(255, 182, 39, 0.6); color: var(--goud); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.slot { position: relative; overflow: hidden; text-align: center; display: grid; justify-items: center; gap: 30px; isolation: isolate; }
+.slot::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 60%; width: 90vw; height: 90vw; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 19, 33, 0.4), transparent); }
+.slot h2 { font-size: clamp(3.4rem, 13vw, 12rem); }
+.slot p { max-width: 30em; color: rgba(244, 239, 233, 0.8); font-size: 1.1rem; }
+footer { display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; padding: 26px var(--rand) 76px; border-top: 1px solid var(--lijn); color: var(--grijs); font-size: 0.84rem; }
+footer a { text-decoration: none; }
+@media (min-width: 760px) {
+  [data-diensten] { grid-template-columns: 1fr 1fr; column-gap: clamp(30px, 6vw, 90px); }
+  [data-troeven] { grid-template-columns: repeat(2, 1fr); }
+  [data-stappen] { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1080px) {
+  header nav { display: flex; }
+  [data-troeven], [data-stappen] { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 759px) {
+  .muur { top: -8%; right: -60%; width: 230vw; }
+  h1 { font-size: 14.6vw; }
+  .hero::before { background: linear-gradient(0deg, var(--zw) 30%, rgba(10, 8, 8, 0.72) 62%, rgba(10, 8, 8, 0.5)); }
+}
+</style>
+</head>
+<body data-versie="1">
+<div class="korrel" aria-hidden="true"></div>
+<header id="kop">
+  <a class="logo" href="/flitsfood/" aria-label="FlitsFood"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e21321"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs><rect width="100" height="100" rx="26" fill="url(#lg)"/><g fill="#fff"><rect x="47" y="13" width="6" height="22" rx="3"/><rect x="57" y="13" width="6" height="22" rx="3"/><rect x="67" y="13" width="6" height="22" rx="3"/><path d="M45 30h30v4a8 8 0 0 1-3 6L60 52h13L36 89l9-29H31z"/></g></svg><span><b>Flits</b><i>Food</i></span></a>
+  <nav aria-label="Hoofdmenu"><a href="#diensten">Diensten</a><a href="#werk">Ons werk</a><a href="#werkwijze">Werkwijze</a><a href="#prijzen">Prijzen</a></nav>
+  <a class="knop klein" href="/kennismaking/">Plan een kennismaking</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="muur" aria-hidden="true"><div data-beelden></div><div data-beelden></div><div data-beelden></div></div>
+  <div class="hero-t">
+    <span class="oog">Websites en online bestellen voor horeca in België</span>
+    <h1><span><i>Jouw zaak.</i></span><span><i>Jouw website.</i></span><span><i><em>Jouw klanten.</em></i></span></h1>
+    <p>FlitsFood bouwt een eigen website voor je zaak, met online bestellen erin. In jouw stijl, onder jouw naam en zonder commissie per bestelling.</p>
+    <div class="knoppen"><a class="knop" href="/kennismaking/">Plan een kennismaking <span aria-hidden="true">→</span></a><a class="knop open" href="#werk">Bekijk ons werk</a></div>
+  </div>
+</section>
+
+<div class="lint" aria-hidden="true"><div data-lint></div></div>
+
+<section>
+  <p class="zin" data-toon>Elke dag bestellen mensen eten bij jou. <b>Waarom zou een platform daar telkens een stuk van afnemen?</b></p>
+</section>
+
+<section id="diensten" style="padding-top:0">
+  <div class="kop"><span class="oog" data-toon>Wat we doen</span><h2 data-toon>Alles voor je <em>zaak online</em></h2><p data-toon>Van het eerste ontwerp tot de sticker op je toonbank. Je kiest wat je nodig hebt, wij maken het in orde.</p></div>
+  <div data-diensten></div>
+</section>
+
+<section class="werk" id="werk">
+  <div class="kop"><span class="oog" data-toon>Ons werk</span><h2 data-toon>Geen twee <em>dezelfde</em></h2><p data-toon>Een snackbar is geen steakhouse. Daarom krijgt elke zaak een eigen ontwerp. Tik op een voorbeeld om de site te openen.</p></div>
+  <div data-werk></div>
+  <p class="veeg" aria-hidden="true">Veeg opzij voor meer →</p>
+</section>
+
+<section>
+  <div class="kop"><span class="oog" data-toon>Waarom FlitsFood</span><h2 data-toon>Jij kookt. <em>Wij regelen de rest.</em></h2></div>
+  <div data-troeven></div>
+</section>
+
+<section id="werkwijze" style="padding-top:0">
+  <div class="kop"><span class="oog" data-toon>Werkwijze</span><h2 data-toon>In vier stappen <em>online</em></h2></div>
+  <ol data-stappen></ol>
+</section>
+
+<section class="prijs" id="prijzen">
+  <span class="oog" data-toon>Prijzen</span>
+  <h2 data-toon>Een vaste prijs. Geen verrassingen.</h2>
+  <p data-toon>Je betaalt een vast bedrag en geen percentage op wat je verkoopt. Zo weet je vooraf waar je aan toe bent.</p>
+  <small data-toon>De prijslijst volgt hier</small>
+</section>
+
+<section class="slot">
+  <span class="oog" data-toon>Zullen we kennismaken?</span>
+  <h2 data-toon>Jouw site.<br><em>Binnenkort live.</em></h2>
+  <p data-toon>Een kwartiertje is genoeg. We komen langs of bellen je, en tonen hoe jouw zaak er online kan uitzien.</p>
+  <a class="knop" href="/kennismaking/" data-toon>Plan een kennismaking <span aria-hidden="true">→</span></a>
+</section>
+</main>
+<footer><span>© 2026 FlitsFood, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></footer>
+<script src="/flitsfood/inhoud.js"></script>
+<script>
+FF.teken();
+// De muur loopt naadloos door: elke kolom krijgt haar beelden twee keer, telkens in een andere volgorde.
+[].forEach.call(document.querySelectorAll('.muur div'), function (k, i) {
+  var b = [].slice.call(k.children); for (var n = 0; n < i * 3; n++) b.push(b.shift());
+  k.innerHTML = ''; b.concat(b.map(function (x) { return x.cloneNode(true); })).forEach(function (x) { k.appendChild(x); });
+});
+addEventListener('scroll', function () { document.getElementById('kop').classList.toggle('los', scrollY > 30); }, { passive: true });
+</script>
+</body>
+</html>
