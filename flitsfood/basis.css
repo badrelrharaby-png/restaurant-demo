@@ -37,6 +37,9 @@ a { color: inherit; }
 .pk li { position: relative; padding-left: 24px; }
 .pk li::before { content: ''; position: absolute; left: 2px; top: 0.36em; width: 11px; height: 6px; border-left: 2px solid var(--pk-vink, #e21321); border-bottom: 2px solid var(--pk-vink, #e21321); transform: rotate(-45deg); }
 .pk.top li::before { border-color: currentColor; }
+.pk li.g { font-weight: 700; }
+.pk li.g:nth-child(2) { padding-bottom: 12px; margin-bottom: 3px; border-bottom: 1px solid var(--pk-lijn, rgba(0, 0, 0, 0.1)); }
+.pk.top li.g:nth-child(2) { border-color: rgba(255, 255, 255, 0.3); }
 .pk small { font-size: 0.8rem; opacity: 0.7; }
 .pk .knop { justify-content: center; box-shadow: none; padding: 14px 18px; font-size: 0.92rem; }
 .pk.top .knop { background: #fff; color: #16120f; }

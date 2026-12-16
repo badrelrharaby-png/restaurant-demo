@@ -12,7 +12,7 @@
       { t: 'Posts en stories', k: 'Elke week zichtbaar', p: 'Wij ontwerpen de posts, schrijven de teksten en plannen alles in op Facebook en Instagram. Jij keurt goed, wij publiceren.', i: ico('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/>') },
       { t: 'Advertenties', k: 'Bij mensen in jouw buurt', p: 'Campagnes op Facebook en Instagram, gericht op de straten waar je bezorgt of waar je klanten wonen. Het advertentiebudget bepaal je zelf.', i: ico('<path d="M4 10v4h3l7 4V6l-7 4z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/>') },
       { t: 'Google en reviews', k: 'Gevonden worden als ze honger hebben', p: 'Wij houden je Google-bedrijfsprofiel bij met uren, foto\'s en acties, en beantwoorden je reviews in jouw naam.', i: ico('<path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/>') },
-      { t: 'Eigen website met bestellen', k: 'Zonder commissie per bestelling', p: 'Een site in de stijl van je zaak, waar klanten rechtstreeks bij jou bestellen en betalen. Elke post en elke advertentie stuurt mensen hierheen.', i: ico('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>') },
+      { t: 'Eigen website met bestellen', k: 'Gratis bij elk pakket', p: 'Een site in de stijl van je zaak, waar klanten rechtstreeks bij jou bestellen en betalen, met een kassasysteem voor je keuken. Zonder commissie per bestelling.', i: ico('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>') },
       { t: 'QR-stickers en drukwerk', k: 'Van toonbank tot bezorgzak', p: 'Stickers en flyers met een QR-code naar je eigen bestelpagina. Drukklaar aangeleverd, in dezelfde stijl als je site.', i: ico('<rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h3v3h-3zM20.5 14v6.5H17M14 20.5h.01"/>') },
       { t: 'E-mailmarketing', k: 'Hou vaste klanten warm', p: 'Acties en nieuws per mail naar klanten die daar zelf voor kozen. Wij maken de campagne op, jij keurt ze goed.', i: ico('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>') }
     ],
@@ -38,6 +38,7 @@
       { t: 'Google', p: 'Hoe vaak mensen je zaak vonden, belden of de route opvroegen.' },
       { t: 'Reviews', p: 'Hoeveel nieuwe reviews je kreeg en welke score je vandaag hebt.' }
     ],
+    gratis: ['Gratis eigen website met online bestellen', 'Gratis kassasysteem'],
     pakketten: [
       { n: 'Start', p: 199, l: ['4 Facebook- en Instagramposts', '4 stories', 'Grafisch ontwerp van posts', 'Teksten en hashtags', 'Planning en publicatie', 'Google-bedrijfsprofiel beheren'], o: 'Met beeldmateriaal dat je zelf aanlevert.' },
       { n: 'Groei', p: 499, top: true, l: ['2 cinematic reels', '6 Facebook- en Instagramposts', '8 stories', '10 professionele foodfoto\'s', '1 contentopname ter plaatse', 'Grafisch ontwerp, teksten en hashtags', 'Planning en publicatie', '1 advertentiecampagne', 'Google-bedrijfsprofiel beheren', 'Maximaal 15 Google-reviews beantwoorden', 'Maandelijks resultatenrapport'] },
@@ -49,7 +50,7 @@
       ['Advertentiecampagne', '€ 75'], ['E-mailmarketingcampagne', '€ 59'], ['Facebook en Instagram aanmaken', '€ 49'],
       ['Google-bedrijfsprofiel aanmaken', '€ 59'], ['TikTok-account aanmaken', '€ 49'], ['TikTok-beheer met bestaande reels', '€ 49/maand']
     ],
-    voorwaarden: ['Alle prijzen exclusief btw', 'Advertentiebudget niet inbegrepen', 'Publicatie op zowel Facebook als Instagram', 'Video\'s van maximaal 30 seconden', 'Maximaal 2 correctierondes', 'Minimale abonnementsduur van 3 maanden', 'FlitsFood softwarepakket afzonderlijk voor € 10/maand'],
+    voorwaarden: ['Alle prijzen exclusief btw', 'Advertentiebudget niet inbegrepen', 'Publicatie op zowel Facebook als Instagram', 'Video\'s van maximaal 30 seconden', 'Maximaal 2 correctierondes', 'Minimale abonnementsduur van 3 maanden', 'Eigen website en kassasysteem gratis bij elk pakket'],
     troeven: [
       { t: 'Meetbaar', p: 'We tellen bestellingen en omzet, niet alleen likes en volgers.' },
       { t: 'Alleen horeca', p: 'We werken voor restaurants, frituren, pizzeria\'s en snackbars. Dat is ons vak.' },
@@ -76,7 +77,7 @@
       return '<div class="t" data-toon style="--i:' + i + '"><h3>' + s.t + '</h3><p>' + s.p + '</p></div>';
     }).join(''));
     vul('[data-pakketten]', FF.pakketten.map(function (k, i) {
-      return '<article class="pk' + (k.top ? ' top' : '') + '" data-toon style="--i:' + i + '">' + (k.top ? '<span class="pk-vlag">Onze aanrader</span>' : '') + '<h3>' + k.n + '</h3><p class="pk-prijs"><b>€ ' + k.p + '</b><span>per maand</span></p><ul>' + k.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (k.o ? '<small>' + k.o + '</small>' : '') + '<a class="knop" href="' + FF.contact + '">Kies ' + k.n + '</a></article>';
+      return '<article class="pk' + (k.top ? ' top' : '') + '" data-toon style="--i:' + i + '">' + (k.top ? '<span class="pk-vlag">Onze aanrader</span>' : '') + '<h3>' + k.n + '</h3><p class="pk-prijs"><b>€ ' + k.p + '</b><span>per maand</span></p><ul>' + FF.gratis.map(function (x) { return '<li class="g">' + x + '</li>'; }).join('') + k.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (k.o ? '<small>' + k.o + '</small>' : '') + '<a class="knop" href="' + FF.contact + '">Kies ' + k.n + '</a></article>';
     }).join(''));
     vul('[data-extras]', FF.extras.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join(''));
     vul('[data-voorwaarden]', FF.voorwaarden.map(function (x) { return '<li>' + x + '</li>'; }).join(''));
