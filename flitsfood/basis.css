@@ -12,10 +12,10 @@ ul, ol { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: italic 800 1.3rem/1 'Poppins', 'Archivo', system-ui, sans-serif; letter-spacing: -0.03em; }
-.logo svg { width: 34px; height: 34px; flex: none; }
+.logo img { height: 38px; width: auto; flex: none; }
 .logo b { color: #e21321; font-weight: 800; }
 .logo i { color: #ff8a1f; }
-.logo u { margin-left: 9px; text-decoration: none; font: 600 0.56em/1 'InterV', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.78; }
+.logo u { margin-left: 2px; font-style: normal; text-decoration: none; font: 600 0.56em/1 'InterV', system-ui, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.78; }
 .kort { display: none; }
 [data-toon] { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.16, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
 [data-toon].in { opacity: 1; transform: none; }
@@ -66,7 +66,7 @@ a { color: inherit; }
 @media (max-width: 480px) {
   header .knop.klein { padding: 10px 14px; font-size: 0.78rem; white-space: nowrap; }
   header .logo { font-size: 1.12rem; gap: 8px; }
-  header .logo svg { width: 30px; height: 30px; }
+  header .logo img { height: 30px; }
   .lang { display: none; }
   .kort { display: inline; }
 }
