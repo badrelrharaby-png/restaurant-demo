@@ -53,6 +53,14 @@ h1 span > i { display: block; font-style: normal; transform: translateY(110%); }
 .klaar h1 span:nth-child(2) > i { animation-delay: 0.12s; }
 .klaar h1 span:nth-child(3) > i { animation-delay: 0.24s; }
 @keyframes op { to { transform: none; } }
+.toestel { position: relative; justify-self: center; width: clamp(210px, 62vw, 300px); margin-top: 34px; rotate: 2.5deg; opacity: 0; transition: opacity 1.2s 0.9s; }
+.klaar .toestel { opacity: 1; }
+.toestel video { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 34px; border: 7px solid #1c1716; background: #000; box-shadow: 0 0 0 1px rgba(244, 239, 233, 0.16), 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 90px rgba(226, 19, 33, 0.4); cursor: pointer; }
+.toestel figcaption { margin-top: 14px; text-align: center; font-size: 0.66rem; letter-spacing: 0.1em; white-space: nowrap; text-transform: uppercase; color: var(--grijs); }
+.toestel figcaption b { color: var(--ink); font-weight: 600; }
+.geluid { position: absolute; right: 18px; top: 18px; display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 0; border-radius: 999px; background: rgba(10, 8, 8, 0.7); color: #fff; font: 600 0.72rem/1 'InterV', sans-serif; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.geluid::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--vuur); }
+.geluid[aria-pressed="true"]::before { background: #45d483; }
 .hero p { max-width: 34em; font-size: clamp(1.05rem, 1.5vw, 1.3rem); color: rgba(244, 239, 233, 0.84); }
 .knoppen { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-t > *:not(h1) { opacity: 0; transform: translateY(16px); transition: opacity 1s 0.7s, transform 1s 0.7s; }
@@ -118,6 +126,11 @@ footer a { text-decoration: none; }
   :is([data-troeven], [data-meten]) { grid-template-columns: repeat(2, 1fr); }
   [data-stappen] { grid-template-columns: repeat(2, 1fr); }
 }
+@media (min-width: 1000px) {
+  .hero { grid-template-columns: 1fr auto; column-gap: clamp(30px, 5vw, 80px); }
+  .hero h1 { font-size: clamp(5rem, 9.4vw, 9.6rem); }
+  .toestel { width: clamp(240px, 20vw, 310px); margin: 0 clamp(0px, 2vw, 40px) 6px 0; }
+}
 @media (min-width: 1080px) {
   header nav { display: flex; }
   :is([data-troeven], [data-meten]), [data-stappen] { grid-template-columns: repeat(4, 1fr); }
@@ -146,6 +159,11 @@ footer a { text-decoration: none; }
     <p>FlitsFood Studio maakt de reels, foto's en posts van je zaak en stuurt klanten naar je eigen bestelpagina. Elke maand zie je wat het opleverde: in bestellingen, niet in likes.</p>
     <div class="knoppen"><a class="knop" href="/kennismaking/">Plan een kennismaking <span aria-hidden="true">→</span></a><a class="knop open" href="#werk">Bekijk ons werk</a></div>
   </div>
+  <figure class="toestel">
+    <video id="reel" src="/flitsfood/video/golden-bite-shoarma.mp4" poster="/flitsfood/video/golden-bite-shoarma.jpg" muted loop playsinline preload="metadata" aria-label="Reel voor Golden Bite: de shoarmarol"></video>
+    <button class="geluid" id="geluid" type="button" aria-pressed="false">Geluid aan</button>
+    <figcaption><b>Reel voor Golden Bite</b> · Sint-Niklaas</figcaption>
+  </figure>
 </section>
 
 <div class="lint" aria-hidden="true"><div data-lint></div></div>
@@ -205,6 +223,13 @@ FF.teken();
   var b = [].slice.call(k.children); for (var n = 0; n < i * 3; n++) b.push(b.shift());
   k.innerHTML = ''; b.concat(b.map(function (x) { return x.cloneNode(true); })).forEach(function (x) { k.appendChild(x); });
 });
+// De reel speelt zonder geluid zodra hij in beeld is; een tik pauzeert, de knop zet het geluid aan.
+(function () {
+  var v = document.getElementById('reel'), g = document.getElementById('geluid'), stil = matchMedia('(prefers-reduced-motion: reduce)').matches, zelf = false;
+  new IntersectionObserver(function (es) { if (es[0].isIntersecting && !stil && !zelf) { var p = v.play(); if (p) p.catch(function () {}); } else if (!es[0].isIntersecting) v.pause(); }, { threshold: 0.35 }).observe(v);
+  v.addEventListener('click', function () { if (v.paused) { zelf = false; v.play(); } else { zelf = true; v.pause(); } });
+  g.addEventListener('click', function () { v.muted = !v.muted; g.setAttribute('aria-pressed', String(!v.muted)); g.textContent = v.muted ? 'Geluid aan' : 'Geluid uit'; if (v.paused) { zelf = false; v.play(); } });
+})();
 addEventListener('scroll', function () { document.getElementById('kop').classList.toggle('los', scrollY > 30); }, { passive: true });
 </script>
 </body>
