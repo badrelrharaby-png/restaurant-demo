@@ -9,10 +9,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/flitsfood/basis.css?v=2" rel="stylesheet">
+<link href="/flitsfood/basis.css?v=3" rel="stylesheet">
 <style>
 /* Versie 1: filmisch. Bijna zwart, een muur van onze websites die traag voorbijschuift, rood licht en grote smalle letters. */
-:root { --zw: #0a0808; --kool: #141010; --ink: #f4efe9; --grijs: #9d928b; --rood: #e21321; --vuur: #ff4a2e; --goud: #ffb627; --lijn: rgba(244, 239, 233, 0.13); --rand: clamp(20px, 5vw, 80px); }
+:root { --pk-bg: #0a0808; --pk-ink: #f4efe9; --pk-lijn: rgba(244, 239, 233, 0.14); --pk-vink: #ff4a2e; --pk-kop: 800 extra-condensed 2rem/1 'Archivo', sans-serif; --pk-kast: uppercase; --pk-cijfer: 800 extra-condensed 3.6rem/0.9 'Archivo', sans-serif; --pk-top-bg: linear-gradient(160deg, #e21321, #ff4a2e); --zw: #0a0808; --kool: #141010; --ink: #f4efe9; --grijs: #9d928b; --rood: #e21321; --vuur: #ff4a2e; --goud: #ffb627; --lijn: rgba(244, 239, 233, 0.13); --rand: clamp(20px, 5vw, 80px); }
 body { background: var(--zw); color: var(--ink); font: 400 17px/1.6 'InterV', 'Inter', system-ui, sans-serif; }
 h1, h2 { font-family: 'Archivo', 'Arial Narrow', sans-serif; font-stretch: 64%; font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.015em; }
 h2 { font-size: clamp(3.2rem, 11vw, 9.5rem); }
@@ -105,9 +105,7 @@ section { padding: clamp(80px, 12vw, 170px) var(--rand); }
 
 .prijs { padding-block: clamp(50px, 7vw, 90px); background: var(--kool); border-block: 1px solid var(--lijn); display: grid; gap: 18px; justify-items: start; }
 .prijs h2 { font-size: clamp(2.4rem, 6vw, 5rem); }
-.prijs p { color: var(--grijs); max-width: 36em; }
-.prijs small { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px dashed rgba(255, 182, 39, 0.6); color: var(--goud); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
-
+.prijs > p { color: var(--grijs); max-width: 36em; }
 .slot { position: relative; overflow: hidden; text-align: center; display: grid; justify-items: center; gap: 30px; isolation: isolate; }
 .slot::before { content: ''; position: absolute; z-index: -1; left: 50%; top: 60%; width: 90vw; height: 90vw; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(226, 19, 33, 0.4), transparent); }
 .slot h2 { font-size: clamp(3.4rem, 13vw, 12rem); }
@@ -178,9 +176,11 @@ footer a { text-decoration: none; }
 
 <section class="prijs" id="prijzen">
   <span class="oog" data-toon>Prijzen</span>
-  <h2 data-toon>Een vaste prijs. Geen verrassingen.</h2>
-  <p data-toon>Je betaalt een vast bedrag en geen percentage op wat je verkoopt. Zo weet je vooraf waar je aan toe bent.</p>
-  <small data-toon>De prijslijst volgt hier</small>
+  <h2 data-toon>Sociale media. <em>Vaste prijs.</em></h2>
+  <p data-toon style="margin-bottom:26px">Posts, stories, reels en foodfoto's voor je zaak, elke maand opnieuw. Je kiest een pakket en weet vooraf wat je betaalt.</p>
+  <div class="pk-rij" data-pakketten></div>
+  <div class="ex"><h3>Losse diensten</h3><dl data-extras></dl></div>
+  <ul class="vw" data-voorwaarden></ul>
 </section>
 
 <section class="slot">
@@ -191,7 +191,7 @@ footer a { text-decoration: none; }
 </section>
 </main>
 <footer><span>© 2026 FlitsFood, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></footer>
-<script src="/flitsfood/inhoud.js?v=2"></script>
+<script src="/flitsfood/inhoud.js?v=3"></script>
 <script>
 FF.teken();
 // De muur loopt naadloos door: elke kolom krijgt haar beelden twee keer, telkens in een andere volgorde.

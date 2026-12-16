@@ -9,10 +9,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/flitsfood/basis.css?v=2" rel="stylesheet">
+<link href="/flitsfood/basis.css?v=3" rel="stylesheet">
 <style>
 /* Versie 2: helder. Wit, veel lucht, een sierlijke kopletter en één rood accent. Bovenaan een venster dat onze sites toont. */
-:root { --wit: #fff; --zacht: #f6f4f0; --ink: #16120f; --grijs: #6b635d; --rood: #e21321; --lijn: #e7e2db; --rand: clamp(20px, 5vw, 72px); --max: 1220px; }
+:root { --pk-lijn: #e7e2db; --pk-kop: 400 2rem/1 'Instrument Serif', Georgia, serif; --pk-top-bg: #16120f; --pk-top-schaduw: 0 30px 70px rgba(22, 18, 15, 0.25); --wit: #fff; --zacht: #f6f4f0; --ink: #16120f; --grijs: #6b635d; --rood: #e21321; --lijn: #e7e2db; --rand: clamp(20px, 5vw, 72px); --max: 1220px; }
 body { background: var(--wit); color: var(--ink); font: 400 17px/1.65 'InterV', 'Inter', system-ui, sans-serif; }
 h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; line-height: 0.98; letter-spacing: -0.02em; }
 h1 { font-size: clamp(3rem, 8.4vw, 6.8rem); }
@@ -155,11 +155,12 @@ footer a { text-decoration: none; }
   <ol data-stappen></ol>
 </div></section>
 
-<section class="prijs" id="prijzen"><div class="binnen"><div class="vak" data-toon>
-  <small>De prijslijst volgt hier</small>
-  <h2>Een vaste prijs, <em>geen verrassingen</em></h2>
-  <p>Je betaalt een vast bedrag en geen percentage op wat je verkoopt. Zo weet je vooraf waar je aan toe bent.</p>
-</div></div></section>
+<section id="prijzen"><div class="binnen">
+  <div class="kop"><span class="oog" data-toon>Prijzen</span><h2 data-toon>Sociale media, <em>voor een vaste prijs</em></h2><p data-toon>Posts, stories, reels en foodfoto's voor je zaak, elke maand opnieuw. Je kiest een pakket en weet vooraf wat je betaalt.</p></div>
+  <div class="pk-rij" data-pakketten></div>
+  <div class="ex"><h3>Losse diensten</h3><dl data-extras></dl></div>
+  <ul class="vw" data-voorwaarden></ul>
+</div></section>
 
 <section class="slot" style="padding-top:0"><div class="binnen"><div class="vak" data-toon>
   <h2>Zullen we <em>kennismaken?</em></h2>
@@ -168,7 +169,7 @@ footer a { text-decoration: none; }
 </div></div></section>
 </main>
 <footer><div class="binnen"><span>© 2026 FlitsFood, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></div></footer>
-<script src="/flitsfood/inhoud.js?v=2"></script>
+<script src="/flitsfood/inhoud.js?v=3"></script>
 <script>
 FF.teken();
 // Het venster bovenaan toont om beurten onze sites; een tik op een naam kiest er één.

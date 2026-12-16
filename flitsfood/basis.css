@@ -22,6 +22,31 @@ a { color: inherit; }
 .versies a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; text-decoration: none; color: #fff; }
 .versies a[aria-current] { background: #e21321; }
 .versies a:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.16); }
+/* Prijzen: vier pakketten, losse diensten en voorwaarden. Elke versie kleurt ze met --pk-variabelen. */
+.pk-rij { display: grid; gap: 22px 14px; align-items: stretch; width: 100%; }
+.pk { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 24px 24px; border-radius: var(--pk-r, 18px); background: var(--pk-bg, #fff); color: var(--pk-ink, #16120f); box-shadow: inset 0 0 0 1px var(--pk-lijn, rgba(0, 0, 0, 0.1)); }
+.pk.top { background: var(--pk-top-bg, #e21321); color: var(--pk-top-ink, #fff); box-shadow: var(--pk-top-schaduw, 0 24px 60px rgba(226, 19, 33, 0.35)); }
+.pk-vlag { position: absolute; top: -12px; left: 24px; padding: 6px 12px; border-radius: 999px; background: #ffc533; color: #1a1210; font: 700 0.7rem/1 'InterV', system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.pk h3, .ex h3 { font: var(--pk-kop, 700 1.3rem/1 'InterV', system-ui, sans-serif); text-transform: var(--pk-kast, none); letter-spacing: 0; }
+.pk-prijs { display: flex; align-items: baseline; gap: 8px; }
+.pk-prijs b { font: var(--pk-cijfer, 800 2.7rem/1 'InterV', system-ui, sans-serif); letter-spacing: -0.03em; white-space: nowrap; }
+.pk-prijs span { opacity: 0.7; font-size: 0.88rem; }
+.pk ul { display: grid; gap: 9px; flex: 1; align-content: start; font-size: 0.93rem; line-height: 1.4; }
+.pk li { position: relative; padding-left: 24px; }
+.pk li::before { content: ''; position: absolute; left: 2px; top: 0.36em; width: 11px; height: 6px; border-left: 2px solid var(--pk-vink, #e21321); border-bottom: 2px solid var(--pk-vink, #e21321); transform: rotate(-45deg); }
+.pk.top li::before { border-color: currentColor; }
+.pk small { font-size: 0.8rem; opacity: 0.7; }
+.pk .knop { justify-content: center; box-shadow: none; padding: 14px 18px; font-size: 0.92rem; }
+.pk.top .knop { background: #fff; color: #16120f; }
+.ex { width: 100%; margin-top: clamp(36px, 5vw, 60px); }
+.ex h3 { margin-bottom: 12px; }
+.ex dl { margin: 0; display: grid; gap: 0 44px; }
+.ex dl div { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--pk-lijn, rgba(0, 0, 0, 0.1)); font-size: 0.95rem; }
+.ex dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.vw { width: 100%; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.vw li { padding: 8px 13px; border-radius: 999px; font-size: 0.8rem; line-height: 1.3; box-shadow: inset 0 0 0 1px var(--pk-lijn, rgba(0, 0, 0, 0.1)); }
+@media (min-width: 700px) { .pk-rij, .ex dl { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1140px) { .pk-rij { grid-template-columns: repeat(4, 1fr); } .ex dl { grid-template-columns: repeat(3, 1fr); } }
 /* Het wiel: de voorbeeldsites als kaartjes op een grote cirkel die traag draait en die je kunt verslepen. */
 [data-wiel] { position: relative; overflow: hidden; --w: clamp(210px, 25vw, 340px); --R: calc(var(--w) * 3.2); height: calc(var(--w) * 1.75 + 80px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 [data-wiel].sleep { cursor: grabbing; }

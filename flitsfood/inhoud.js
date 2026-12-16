@@ -1,6 +1,6 @@
 /* Gedeelde inhoud van de marketingsite (flitsfood.com/flitsfood, /flitsfood2, /flitsfood3).
    Eén plek voor teksten, diensten en voorbeelden; elke versie geeft er haar eigen vorm aan met CSS.
-   Prijzen staan er bewust nog niet in: de prijslijst volgt. */
+   De prijzen komen uit de prijslijst sociale media marketing (december 2026), exclusief btw. */
 (function () {
   var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var FF = {
@@ -32,6 +32,19 @@
       { t: 'Kaart en foto\'s', p: 'Wij zetten je kaart, prijzen, keuzes en foto\'s online en stellen bezorgen en afhalen in.' },
       { t: 'Live', p: 'Je site gaat open. Je krijgt QR-stickers, een tablet voor de keuken en uitleg voor je team.' }
     ],
+    pakketten: [
+      { n: 'Starter', p: 149, l: ['4 Facebook- en Instagramposts', '4 stories', 'Grafisch ontwerp van posts', 'Teksten en hashtags', 'Planning en publicatie', 'Google-bedrijfsprofiel beheren'], o: 'Beeldmateriaal aangeleverd door de klant.' },
+      { n: 'Standard', p: 299, l: ['1 cinematic reel', '6 Facebook- en Instagramposts', '6 stories', '10 professionele foodfoto\'s', '1 contentopname ter plaatse', 'Grafisch ontwerp, teksten en hashtags', 'Planning en publicatie', 'Google-bedrijfsprofiel beheren', 'Maximaal 15 Google-reviews beantwoorden'] },
+      { n: 'Growth', p: 499, top: true, l: ['3 cinematic reels', '8 Facebook- en Instagramposts', '12 stories', '15 professionele foodfoto\'s', '1 contentopname ter plaatse', 'Grafisch ontwerp, teksten en hashtags', 'Planning en publicatie', '1 advertentiecampagne', 'Google-bedrijfsprofiel beheren', 'Maximaal 30 Google-reviews beantwoorden', 'Maandelijks resultatenrapport'] },
+      { n: 'Premium', p: 899, l: ['6 cinematic reels', '12 Facebook- en Instagramposts', '20 stories', '30 professionele foodfoto\'s', '2 contentopnames ter plaatse', 'Grafisch ontwerp, teksten en hashtags', 'Planning en publicatie', '2 advertentiecampagnes', 'Google-bedrijfsprofiel beheren', 'Maximaal 50 Google-reviews beantwoorden', '1 e-mailmarketingcampagne', 'Maandelijkse marketingstrategie', 'Maandelijks resultatenrapport'] }
+    ],
+    extras: [
+      ['1 cinematic reel', '€ 99'], ['3 cinematic reels', '€ 249'], ['6 cinematic reels', '€ 449'],
+      ['Extra post', '€ 25'], ['Extra story', '€ 15'], ['10 professionele foodfoto\'s', '€ 99'],
+      ['Advertentiecampagne', '€ 75'], ['E-mailmarketingcampagne', '€ 59'], ['Facebook en Instagram aanmaken', '€ 49'],
+      ['Google-bedrijfsprofiel aanmaken', '€ 59'], ['TikTok-account aanmaken', '€ 49'], ['TikTok-beheer met bestaande reels', '€ 49/maand']
+    ],
+    voorwaarden: ['Alle prijzen exclusief btw', 'Advertentiebudget niet inbegrepen', 'Publicatie op zowel Facebook als Instagram', 'Video\'s van maximaal 30 seconden', 'Maximaal 2 correctierondes', 'Minimale abonnementsduur van 3 maanden', 'FlitsFood softwarepakket afzonderlijk voor € 10/maand'],
     troeven: [
       { t: 'Geen commissie', p: 'Op je eigen website betaal je geen percentage per bestelling.' },
       { t: 'Jouw naam vooraan', p: 'Klanten zien jouw zaak en jouw logo, niet dat van een platform.' },
@@ -54,6 +67,11 @@
     vul('[data-troeven]', FF.troeven.map(function (s, i) {
       return '<div class="t" data-toon style="--i:' + i + '"><h3>' + s.t + '</h3><p>' + s.p + '</p></div>';
     }).join(''));
+    vul('[data-pakketten]', FF.pakketten.map(function (k, i) {
+      return '<article class="pk' + (k.top ? ' top' : '') + '" data-toon style="--i:' + i + '">' + (k.top ? '<span class="pk-vlag">Onze aanrader</span>' : '') + '<h3>' + k.n + '</h3><p class="pk-prijs"><b>€ ' + k.p + '</b><span>per maand</span></p><ul>' + k.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (k.o ? '<small>' + k.o + '</small>' : '') + '<a class="knop" href="' + FF.contact + '">Kies ' + k.n + '</a></article>';
+    }).join(''));
+    vul('[data-extras]', FF.extras.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join(''));
+    vul('[data-voorwaarden]', FF.voorwaarden.map(function (x) { return '<li>' + x + '</li>'; }).join(''));
     vul('[data-beelden]', FF.werk.map(function (w) { return '<img src="/flitsfood/img/' + w.f + '.webp" alt="" width="1200" height="750">'; }).join(''));
     vul('[data-lint]', [0, 1, 2].map(function () { return FF.diensten.map(function (d) { return '<span>' + d.t + '</span>'; }).join(''); }).join(''));
     // Het draaiende wiel met onze sites: draait vanzelf, en je kunt het verslepen of wegvegen.
