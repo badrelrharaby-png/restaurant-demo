@@ -56,6 +56,40 @@
     }).join(''));
     vul('[data-beelden]', FF.werk.map(function (w) { return '<img src="/flitsfood/img/' + w.f + '.webp" alt="" width="1200" height="750">'; }).join(''));
     vul('[data-lint]', [0, 1, 2].map(function () { return FF.diensten.map(function (d) { return '<span>' + d.t + '</span>'; }).join(''); }).join(''));
+    // Het draaiende wiel met onze sites: draait vanzelf, en je kunt het verslepen of wegvegen.
+    [].forEach.call(document.querySelectorAll('[data-wiel]'), function (el) {
+      var lijst = FF.werk.concat(FF.werk), stap = 360 / lijst.length;
+      el.innerHTML = '<div class="wiel">' + lijst.map(function (w, i) {
+        return '<a class="pol" href="' + w.u + '" target="_blank" rel="noopener" draggable="false" style="--a:' + (i * stap) + 'deg"' + (i >= FF.werk.length ? ' aria-hidden="true" tabindex="-1"' : '') + '><img src="/flitsfood/img/' + w.f + '.webp" alt="Website van ' + w.n + '" width="1200" height="750" draggable="false"><span>Werk ' + nr(i % FF.werk.length) + ' / ' + w.n + '</span></a>';
+      }).join('') + '</div>';
+      var wiel = el.firstChild, stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var basis = stil ? 0 : -4.5, snel = basis, rot = 0, vorig = 0, inBeeld = false, bezig = false;
+      var neer = null, sleept = false, versleept = false, lx = 0, lt = 0;
+      var zet = function () { wiel.style.transform = 'rotate(' + rot.toFixed(3) + 'deg)'; };
+      var stapje = function (nu) {
+        bezig = false;
+        var dt = Math.min(0.05, (nu - vorig) / 1000); vorig = nu;
+        if (!sleept) { rot += snel * dt; snel += (basis - snel) * Math.min(1, dt * 1.8); zet(); }
+        if (inBeeld && (!stil || sleept || Math.abs(snel) > 0.5)) start();
+      };
+      var start = function () { if (!bezig) { bezig = true; requestAnimationFrame(stapje); } };
+      new IntersectionObserver(function (es) { inBeeld = es[0].isIntersecting; if (inBeeld) { vorig = performance.now(); start(); } }).observe(el);
+      el.addEventListener('pointerdown', function (e) { if (e.button) return; neer = e.clientX; lx = e.clientX; lt = performance.now(); versleept = false; });
+      el.addEventListener('pointermove', function (e) {
+        if (neer === null) return;
+        if (!sleept && Math.abs(e.clientX - neer) > 6) { sleept = versleept = true; el.classList.add('sleep'); try { el.setPointerCapture(e.pointerId); } catch (x) {} }
+        if (!sleept) return;
+        var R = wiel.firstChild.offsetWidth * 3.2, graden = (e.clientX - lx) / R * 57.2958, nu = performance.now(), dt = Math.max(0.008, (nu - lt) / 1000);
+        rot += graden; snel = snel * 0.6 + (graden / dt) * 0.4; lx = e.clientX; lt = nu; zet();
+      });
+      var los = function () { neer = null; if (sleept) { sleept = false; el.classList.remove('sleep'); snel = Math.max(-140, Math.min(140, snel)); vorig = performance.now(); start(); } };
+      el.addEventListener('pointerup', los); el.addEventListener('pointercancel', los);
+      el.addEventListener('click', function (e) { if (versleept) { e.preventDefault(); versleept = false; } }, true);
+      el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+      el.addEventListener('mouseenter', function () { if (!stil) basis = -1.2; });
+      el.addEventListener('mouseleave', function () { if (!stil) basis = -4.5; });
+      zet();
+    });
     // Wisselknop tussen de drie versies (alleen voor het nakijken van het concept).
     var v = document.body.getAttribute('data-versie');
     var w = document.createElement('nav');

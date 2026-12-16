@@ -22,6 +22,15 @@ a { color: inherit; }
 .versies a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; text-decoration: none; color: #fff; }
 .versies a[aria-current] { background: #e21321; }
 .versies a:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.16); }
+/* Het wiel: de voorbeeldsites als kaartjes op een grote cirkel die traag draait en die je kunt verslepen. */
+[data-wiel] { position: relative; overflow: hidden; --w: clamp(210px, 25vw, 340px); --R: calc(var(--w) * 3.2); height: calc(var(--w) * 1.75 + 80px); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+[data-wiel].sleep { cursor: grabbing; }
+.wiel { position: absolute; left: 50%; top: calc(var(--R) + 44px); width: 0; height: 0; will-change: transform; }
+.pol { position: absolute; left: 0; top: 0; display: block; width: var(--w); margin-left: calc(var(--w) / -2); padding: calc(var(--w) * 0.05) calc(var(--w) * 0.05) calc(var(--w) * 0.045); transform-origin: 50% 0; transform: rotate(var(--a)) translateY(calc(var(--R) * -1)); background: var(--pol-bg, #f3efe6); color: var(--pol-ink, #1a1512); border-radius: var(--pol-r, 8px); box-shadow: var(--pol-schaduw, 0 30px 70px rgba(0, 0, 0, 0.5)); text-decoration: none; -webkit-user-drag: none; }
+.pol img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--pol-r, 8px) * 0.5); pointer-events: none; }
+.pol span { display: block; margin-top: calc(var(--w) * 0.045); font: var(--pol-font, 500 0.7rem/1.2 ui-monospace, 'Cascadia Mono', Consolas, monospace); letter-spacing: var(--pol-spatie, 0.16em); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 700px) { [data-wiel] { --w: 62vw; height: calc(var(--w) * 1.22 + 70px); } }
+.wiel-tip { margin-top: 14px; text-align: center; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; }
 @media (max-width: 480px) {
   header .knop.klein { padding: 10px 14px; font-size: 0.78rem; white-space: nowrap; }
   header .logo { font-size: 1.12rem; gap: 8px; }
