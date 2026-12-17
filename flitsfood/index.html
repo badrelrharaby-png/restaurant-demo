@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/img/nz/logo-icoon-96.png?v=2">
 <link rel="shortcut icon" href="/favicon.ico">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<link href="/flitsfood/basis.css?v=6" rel="stylesheet">
+<link href="/flitsfood/basis.css?v=7" rel="stylesheet">
 <style>
 /* Versie 1: filmisch. Bijna zwart, een muur van onze websites die traag voorbijschuift, rood licht en grote smalle letters. */
 :root { --pk-bg: #0a0808; --pk-ink: #f4efe9; --pk-lijn: rgba(244, 239, 233, 0.14); --pk-vink: #ff4a2e; --pk-kop: 800 extra-condensed 2rem/1 'Archivo', sans-serif; --pk-kast: uppercase; --pk-cijfer: 800 extra-condensed 3.6rem/0.9 'Archivo', sans-serif; --pk-top-bg: linear-gradient(160deg, #e21321, #ff4a2e); --zw: #0a0808; --kool: #141010; --ink: #f4efe9; --grijs: #9d928b; --rood: #e21321; --vuur: #ff4a2e; --goud: #ffb627; --lijn: rgba(244, 239, 233, 0.13); --rand: clamp(20px, 5vw, 80px); }
@@ -142,12 +142,12 @@ footer a { text-decoration: none; }
 }
 </style>
 </head>
-<body data-versie="1">
+<body>
 <div class="korrel" aria-hidden="true"></div>
 <header id="kop">
   <a class="logo" href="/flitsfood/" aria-label="FlitsFood Studio"><img src="/img/nz/logo-zonder-bliksem.png?v=1" alt="FlitsFood" width="980" height="312"><u>Studio</u></a>
-  <nav aria-label="Hoofdmenu"><a href="#prijzen">Prijzen</a><a href="#diensten">Diensten</a><a href="#meten">Meten</a><a href="#werk">Ontwerpen</a><a href="#werkwijze">Werkwijze</a></nav>
-  <a class="knop klein" href="/kennismaking/"><span class="lang">Plan een kennismaking</span><span class="kort">Kennismaking</span></a>
+  <nav aria-label="Hoofdmenu"><a href="#prijzen">Prijzen</a><a href="#diensten">Diensten</a><a href="#meten">Meten</a><a href="#werk">Ontwerpen</a><a href="#werkwijze">Werkwijze</a><a href="#faq">Vragen</a></nav>
+  <a class="knop klein" href="/kennismaking/?studio=1"><span class="lang">Plan een kennismaking</span><span class="kort">Kennismaking</span></a>
 </header>
 
 <main>
@@ -157,7 +157,7 @@ footer a { text-decoration: none; }
     <span class="oog">FlitsFood Studio · marketing voor horeca in België</span>
     <h1><span><i>Meer</i></span><span><i>bestellingen.</i></span><span><i><em>Meetbaar.</em></i></span></h1>
     <p>FlitsFood Studio maakt de reels, foto's en posts van je zaak en stuurt klanten naar je eigen bestelpagina. Elke maand zie je wat het opleverde: in bestellingen, niet in likes.</p>
-    <div class="knoppen"><a class="knop" href="/kennismaking/">Plan een kennismaking <span aria-hidden="true">→</span></a><a class="knop open" href="#werk">Bekijk ons werk</a></div>
+    <div class="knoppen"><a class="knop" href="/kennismaking/?studio=1">Plan een kennismaking <span aria-hidden="true">→</span></a><a class="knop open" href="#werk">Bekijk ons werk</a></div>
   </div>
   <figure class="toestel">
     <video id="reel" src="/flitsfood/video/golden-bite-shoarma.mp4?v=2" poster="/flitsfood/video/golden-bite-shoarma.jpg" muted loop playsinline preload="metadata" aria-label="Reel voor Golden Bite: de shoarmarol"></video>
@@ -207,15 +207,20 @@ footer a { text-decoration: none; }
   <ol data-stappen></ol>
 </section>
 
+<section class="faq-blok" id="faq" style="padding-top:0">
+  <div class="kop"><span class="oog" data-toon>Vragen</span><h2 data-toon>Goed om <em>te weten</em></h2></div>
+  <div class="faq" data-faq></div>
+</section>
+
 <section class="slot">
   <span class="oog" data-toon>Zullen we kennismaken?</span>
   <h2 data-toon>Zullen we<br><em>beginnen?</em></h2>
   <p data-toon>Een kwartiertje is genoeg. We komen langs of bellen je, en bekijken samen wat voor jouw zaak het meeste oplevert.</p>
-  <a class="knop" href="/kennismaking/" data-toon>Plan een kennismaking <span aria-hidden="true">→</span></a>
+  <a class="knop" href="/kennismaking/?studio=1" data-toon>Plan een kennismaking <span aria-hidden="true">→</span></a>
 </section>
 </main>
 <footer><span>© 2026 FlitsFood Studio, in België</span><a href="mailto:info@flitsfood.com">info@flitsfood.com</a><a href="/privacy/">Privacy</a></footer>
-<script src="/flitsfood/inhoud.js?v=5"></script>
+<script src="/flitsfood/inhoud.js?v=6"></script>
 <script>
 FF.teken();
 // De muur loopt naadloos door: elke kolom krijgt haar beelden twee keer, telkens in een andere volgorde.

@@ -41,6 +41,9 @@
   .seg { display: flex; background: var(--black); border: 1.5px solid var(--line); border-radius: 12px; padding: 4px; margin-bottom: 14px; }
   .seg button { flex: 1; padding: 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 15px 'Inter', sans-serif; cursor: pointer; }
   .seg button.aan { background: var(--red); color: #fff; }
+  .seg.pk button { padding: 10px 4px; font-size: 14px; }
+  #logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  #logo u { text-decoration: none; color: #fff; font: 700 11px 'Inter', sans-serif; letter-spacing: 2.5px; text-transform: uppercase; opacity: .8; }
   .veld { margin-bottom: 12px; }
   .rij { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 520px) { .rij { grid-template-columns: 1fr; } }
@@ -67,15 +70,15 @@
 </head>
 <body>
 <header>
-  <a href="/" aria-label="FlitsFood"><img src="/img/nz/logo.png?v=1" alt="FlitsFood"></a>
-  <a href="/video/">Bekijk de video</a>
+  <a href="/" id="logo" aria-label="FlitsFood"><img src="/img/nz/logo.png?v=1" alt="FlitsFood"></a>
+  <a href="/video/" id="kopLink">Bekijk de video</a>
 </header>
 <main>
   <!-- Afspraak maken -->
   <section id="plannen">
-    <p class="eyebrow">Voor restaurants</p>
+    <p class="eyebrow" id="oog">Voor restaurants</p>
     <h1>Plan een kennismaking</h1>
-    <p class="intro">Kies een moment dat jou past. We tonen je in een kwartiertje hoe FlitsFood werkt, bij jou in de zaak of telefonisch. Geen verplichtingen.</p>
+    <p class="intro" id="intro">Kies een moment dat jou past. We tonen je in een kwartiertje hoe FlitsFood werkt, bij jou in de zaak of telefonisch. Geen verplichtingen.</p>
     <div class="melding" id="melding" hidden></div>
     <p class="muted" id="laden">Vrije momenten laden…</p>
     <p class="muted" id="geen" hidden>Er zijn op dit moment geen vrije momenten. Mail ons op <a href="mailto:info@flitsfood.com" style="color:#fff">info@flitsfood.com</a>.</p>
@@ -90,7 +93,16 @@
       <div class="kaart">
         <h2>3. Jouw gegevens</h2>
         <div class="gekozen" id="gekozen" hidden></div>
-        <div class="seg" role="radiogroup" aria-label="Hoe">
+        <div id="pakketKeuze" hidden>
+          <label>Welk pakket interesseert je?</label>
+          <div class="seg pk" role="radiogroup" aria-label="Pakket">
+            <button type="button" data-pk="Start" role="radio" aria-checked="false">Start</button>
+            <button type="button" data-pk="Groei" role="radio" aria-checked="false">Groei</button>
+            <button type="button" data-pk="Premium" role="radio" aria-checked="false">Premium</button>
+            <button type="button" data-pk="Weet ik nog niet" role="radio" aria-checked="false">Twijfel</button>
+          </div>
+        </div>
+        <div class="seg" id="hoe" role="radiogroup" aria-label="Hoe">
           <button type="button" class="aan" data-kind="langskomen" role="radio" aria-checked="true">Kom langs</button>
           <button type="button" data-kind="telefoon" role="radio" aria-checked="false">Bel me op</button>
         </div>
@@ -115,7 +127,7 @@
     <p class="muted" id="klaarTekst"></p>
     <div class="knoppen">
       <a class="knop rood" id="ics" download="kennismaking-flitsfood.ics">Zet in je agenda</a>
-      <a class="knop rand" href="/video/">Bekijk de video</a>
+      <a class="knop rand" id="klaarLink" href="/video/">Bekijk de video</a>
     </div>
     <p class="muted" style="margin-top:18px;font-size:14px">Past het toch niet? In de bevestigingsmail staat een link om te annuleren.</p>
   </section>
@@ -193,6 +205,25 @@
   }
 
   // ---------- Afspraak maken ----------
+  // Via de site van FlitsFood Studio (?studio=1, eventueel &pakket=groei): eigen teksten en een pakketkeuze.
+  var studio = qs.has('studio'), pakket = '';
+  function kiesPakket(n) {
+    pakket = n;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg.pk button'), function (x) { var aan = x.getAttribute('data-pk') === n; x.className = aan ? 'aan' : ''; x.setAttribute('aria-checked', String(aan)); });
+  }
+  if (studio) {
+    document.title = 'Plan een kennismaking · FlitsFood Studio';
+    $('logo').href = '/flitsfood/'; $('logo').setAttribute('aria-label', 'FlitsFood Studio');
+    $('logo').innerHTML = '<img src="/img/nz/logo-zonder-bliksem.png?v=1" alt="FlitsFood"><u>Studio</u>';
+    $('kopLink').href = '/flitsfood/#prijzen'; $('kopLink').textContent = 'Bekijk de prijzen';
+    $('oog').textContent = 'FlitsFood Studio';
+    $('intro').textContent = 'Kies een moment dat jou past. In een kwartiertje bekijken we samen welk pakket het meeste oplevert voor jouw zaak, bij jou in de zaak of telefonisch. Geen verplichtingen.';
+    $('klaarLink').href = '/flitsfood/'; $('klaarLink').textContent = 'Terug naar de site';
+    $('pakketKeuze').hidden = false;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg.pk button'), function (b) { b.onclick = function () { kiesPakket(b.getAttribute('data-pk')); }; });
+    var gevraagd = (qs.get('pakket') || '').toLowerCase();
+    ['Start', 'Groei', 'Premium'].forEach(function (n) { if (n.toLowerCase() === gevraagd) kiesPakket(n); });
+  }
   var ff = window.ffMail || { track: function () {}, info: function () { return Promise.resolve(null); } };
   ff.track('agenda');
   if (qs.get('r')) $('restaurant').value = qs.get('r').slice(0, 120);
@@ -240,10 +271,10 @@
     }, function (e) { $('laden').hidden = true; melding(e.message); });
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (b) {
+  Array.prototype.forEach.call(document.querySelectorAll('#hoe button'), function (b) {
     b.onclick = function () {
       kind = b.getAttribute('data-kind');
-      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function (x) { x.className = x === b ? 'aan' : ''; x.setAttribute('aria-checked', String(x === b)); });
+      Array.prototype.forEach.call(document.querySelectorAll('#hoe button'), function (x) { x.className = x === b ? 'aan' : ''; x.setAttribute('aria-checked', String(x === b)); });
       $('adresVeld').hidden = kind !== 'langskomen';
     };
   });
@@ -262,6 +293,7 @@
     if (!slot) return melding('Kies eerst een dag en een uur.');
     var p = { restaurant: $('restaurant').value.trim(), contactName: $('contactName').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
               address: kind === 'langskomen' ? $('address').value.trim() : '', note: $('note').value.trim(), kind: kind, startsAt: slot };
+    if (studio) p.note = ('FlitsFood Studio' + (pakket ? ', pakket: ' + pakket : '') + '. ' + p.note).trim().slice(0, 600);
     if (!p.restaurant || !p.contactName || !p.phone || !p.email) return melding('Vul de naam van je zaak, je naam, gsm en e-mail in.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) return melding('Dit e-mailadres klopt niet.');
     if (kind === 'langskomen' && p.address.length < 5) return melding('Vul het adres in waar we langs mogen komen.');

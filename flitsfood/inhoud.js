@@ -1,11 +1,22 @@
-/* Gedeelde inhoud van de marketingsite (flitsfood.com/flitsfood, /flitsfood2, /flitsfood3).
+/* Inhoud van de marketingsite FlitsFood Studio (flitsfood.com/flitsfood).
    Eén plek voor teksten, diensten en voorbeelden; elke versie geeft er haar eigen vorm aan met CSS.
    Losse diensten en voorwaarden komen uit de prijslijst van december 2026 (excl. btw); de drie pakketten zijn een voorstel op basis van die lijst. */
 (function () {
   var ico = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var FF = {
-    contact: '/kennismaking/',
+    contact: '/kennismaking/?studio=1',
     mail: 'info@flitsfood.com',
+    // WhatsApp-nummer in internationale vorm zonder + of spaties, bv. '32470123456'. Leeg = geen knop.
+    whatsapp: '',
+    faq: [
+      ['Moet ik zelf filmen?', 'Bij Groei en Premium niet: we komen elke maand een keer langs voor een opname in je zaak. Bij Start werken we met foto\'s en video\'s die je zelf aanlevert.'],
+      ['Hoe lang loopt een pakket?', 'Een pakket loopt minimaal drie maanden. Zo hebben de reels en posts de tijd om te werken en zie je in de rapporten wat het oplevert.'],
+      ['Wat gebeurt er met mijn website en kassasysteem als ik stop?', 'Die krijg je gratis zolang je pakket loopt. Wil je ze na het stoppen blijven gebruiken, dan spreken we samen een vast maandbedrag af.'],
+      ['Zie ik alles voordat het online gaat?', 'Ja. Je keurt de posts en video\'s goed voor we publiceren, met maximaal twee correctierondes.'],
+      ['Op welke kanalen posten jullie?', 'Op Facebook en Instagram. TikTok kan erbij als losse dienst.'],
+      ['Zijn de prijzen inclusief btw?', 'Nee, alle prijzen zijn exclusief btw. Het budget voor advertenties betaal je zelf rechtstreeks aan Meta, dat zit niet in de prijs.'],
+      ['Voor welke zaken werken jullie?', 'Alleen voor horeca in België: restaurants, frituren, pizzeria\'s, snackbars en takeaways.']
+    ],
     diensten: [
       { t: 'Reels en video', k: 'Gefilmd in je eigen keuken', p: 'Korte, filmische video\'s van maximaal 30 seconden voor Instagram, Facebook en TikTok. Wij filmen bij jou en monteren alles.', i: ico('<rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3z"/>') },
       { t: 'Foodfoto\'s', k: 'Je gerechten zoals ze smaken', p: 'Professionele foto\'s van je gerechten, gemaakt tijdens een opname in je zaak. Bruikbaar voor sociale media, je kaart en je website.', i: ico('<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>') },
@@ -77,7 +88,7 @@
       return '<div class="t" data-toon style="--i:' + i + '"><h3>' + s.t + '</h3><p>' + s.p + '</p></div>';
     }).join(''));
     vul('[data-pakketten]', FF.pakketten.map(function (k, i) {
-      return '<article class="pk' + (k.top ? ' top' : '') + '" data-toon style="--i:' + i + '">' + (k.top ? '<span class="pk-vlag">Onze aanrader</span>' : '') + '<h3>' + k.n + '</h3><p class="pk-prijs"><b>€ ' + k.p + '</b><span>per maand</span></p><ul>' + FF.gratis.map(function (x) { return '<li class="g">' + x + '</li>'; }).join('') + k.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (k.o ? '<small>' + k.o + '</small>' : '') + '<a class="knop" href="' + FF.contact + '">Kies ' + k.n + '</a></article>';
+      return '<article class="pk' + (k.top ? ' top' : '') + '" data-toon style="--i:' + i + '">' + (k.top ? '<span class="pk-vlag">Onze aanrader</span>' : '') + '<h3>' + k.n + '</h3><p class="pk-prijs"><b>€ ' + k.p + '</b><span>per maand</span></p><ul>' + FF.gratis.map(function (x) { return '<li class="g">' + x + '</li>'; }).join('') + k.l.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (k.o ? '<small>' + k.o + '</small>' : '') + '<a class="knop" href="' + FF.contact + '&pakket=' + k.n.toLowerCase() + '">Kies ' + k.n + '</a></article>';
     }).join(''));
     vul('[data-extras]', FF.extras.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join(''));
     vul('[data-voorwaarden]', FF.voorwaarden.map(function (x) { return '<li>' + x + '</li>'; }).join(''));
@@ -117,13 +128,17 @@
       el.addEventListener('mouseleave', function () { if (!stil) basis = -4.5; });
       zet();
     });
-    // Wisselknop tussen de drie versies (alleen voor het nakijken van het concept).
-    var v = document.body.getAttribute('data-versie');
-    var w = document.createElement('nav');
-    w.className = 'versies';
-    w.setAttribute('aria-label', 'Versie kiezen');
-    w.innerHTML = '<span>Versie</span>' + [['1', '/flitsfood/'], ['2', '/flitsfood2/'], ['3', '/flitsfood3/']].map(function (x) { return '<a href="' + x[1] + '"' + (x[0] === v ? ' aria-current="page"' : '') + '>' + x[0] + '</a>'; }).join('');
-    document.body.appendChild(w);
+    vul('[data-faq]', FF.faq.map(function (x, i) { return '<details data-toon style="--i:' + i + '"><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join(''));
+    // WhatsApp-knop rechtsonder.
+    if (FF.whatsapp) {
+      var wa = document.createElement('a');
+      wa.className = 'wa';
+      wa.href = 'https://wa.me/' + FF.whatsapp + '?text=' + encodeURIComponent('Hallo FlitsFood Studio, ik heb een vraag over jullie pakketten.');
+      wa.target = '_blank'; wa.rel = 'noopener';
+      wa.setAttribute('aria-label', 'Stuur ons een WhatsApp-bericht');
+      wa.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-2 0-3.9-.5-5.5-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.3 9.8 10.1 5.1 16 5.1s10.7 4.7 10.7 10.5S21.9 26.1 16 26.1zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3 2.3 3.5 5.6 4.9c.8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg><span>WhatsApp</span>';
+      document.body.appendChild(wa);
+    }
     // Blokken schuiven in beeld.
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     [].forEach.call(document.querySelectorAll('[data-toon]'), function (el) { io.observe(el); });

@@ -1,4 +1,4 @@
-/* Gedeeld door de drie versies van de marketingsite: lettertypes, reset, wisselknop en het in beeld schuiven. */
+/* Marketingsite FlitsFood Studio: lettertypes, reset, prijzen, wiel, FAQ, WhatsApp-knop en het in beeld schuiven. */
 @font-face { font-family: 'Archivo'; src: url('/flitsfood/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Archivo'; src: url('/flitsfood/fonts/archivo-latin-wdth-italic.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
 @font-face { font-family: 'InterV'; src: url('/flitsfood/fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
@@ -19,11 +19,6 @@ a { color: inherit; }
 .kort { display: none; }
 [data-toon] { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.16, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.16, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 60ms); }
 [data-toon].in { opacity: 1; transform: none; }
-.versies { position: fixed; left: 14px; bottom: 14px; z-index: 90; display: flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(15, 12, 11, 0.88); color: #fff; font: 600 12px/1 'InterV', system-ui, sans-serif; letter-spacing: 0.04em; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px); }
-.versies span { margin-right: 4px; opacity: 0.7; text-transform: uppercase; font-size: 10.5px; letter-spacing: 0.1em; }
-.versies a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; text-decoration: none; color: #fff; }
-.versies a[aria-current] { background: #e21321; }
-.versies a:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.16); }
 /* Prijzen: vier pakketten, losse diensten en voorwaarden. Elke versie kleurt ze met --pk-variabelen. */
 .pk-rij { display: grid; gap: 22px 14px; align-items: stretch; width: 100%; }
 .pk { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 30px 24px 24px; border-radius: var(--pk-r, 18px); background: var(--pk-bg, #fff); color: var(--pk-ink, #16120f); box-shadow: inset 0 0 0 1px var(--pk-lijn, rgba(0, 0, 0, 0.1)); }
@@ -75,3 +70,17 @@ a { color: inherit; }
   [data-toon] { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* FAQ */
+.faq { width: 100%; max-width: 860px; display: grid; gap: 10px; }
+.faq details { border: 1px solid var(--lijn, rgba(255,255,255,.13)); border-radius: 16px; background: var(--kool, #141010); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 22px; font-weight: 700; font-size: 1.05rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.08); font-size: 1.2rem; font-weight: 400; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); background: var(--rood, #e21321); }
+.faq details p { padding: 0 22px 22px; color: var(--grijs, #9d928b); line-height: 1.6; max-width: 46em; }
+/* WhatsApp-knop */
+.wa { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 10px; padding: 13px 20px 13px 15px; border-radius: 999px; background: #25d366; color: #06301a; font: 700 0.95rem/1 'InterV', system-ui, sans-serif; text-decoration: none; box-shadow: 0 12px 34px rgba(0,0,0,.4); transition: transform .2s; }
+.wa:hover { transform: translateY(-2px); }
+.wa svg { width: 24px; height: 24px; }
+@media (max-width: 600px) { .wa { padding: 14px; } .wa span { display: none; } }
