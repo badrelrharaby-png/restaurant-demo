@@ -6,6 +6,8 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# FlitsFood Studio verhuisd naar een eigen domein (17 dec 2026).
+RewriteRule ^flitsfood(/.*)?$ https://flitsfoodstudio.com/ [L,R=301]
 # Eigen domein van een zaak (bv. goldenbite.be, als alias van flitsfood.com bij Hostinger): elke pagina is haar
 # eigen website (/s/index.html leest de zaak uit de domeinnaam). Bestanden (scripts, foto's, fonts) blijven gewoon.
 RewriteCond %{HTTP_HOST} !^(www\.)?flitsfood\.com$ [NC]

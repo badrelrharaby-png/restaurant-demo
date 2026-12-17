@@ -213,12 +213,12 @@
   }
   if (studio) {
     document.title = 'Plan een kennismaking · FlitsFood Studio';
-    $('logo').href = '/flitsfood/'; $('logo').setAttribute('aria-label', 'FlitsFood Studio');
+    $('logo').href = 'https://flitsfoodstudio.com/'; $('logo').setAttribute('aria-label', 'FlitsFood Studio');
     $('logo').innerHTML = '<img src="/img/nz/logo-zonder-bliksem.png?v=1" alt="FlitsFood"><u>Studio</u>';
-    $('kopLink').href = '/flitsfood/#prijzen'; $('kopLink').textContent = 'Bekijk de prijzen';
+    $('kopLink').href = 'https://flitsfoodstudio.com/#prijzen'; $('kopLink').textContent = 'Bekijk de prijzen';
     $('oog').textContent = 'FlitsFood Studio';
     $('intro').textContent = 'Kies een moment dat jou past. In een kwartiertje bekijken we samen welk pakket het meeste oplevert voor jouw zaak, bij jou in de zaak of telefonisch. Geen verplichtingen.';
-    $('klaarLink').href = '/flitsfood/'; $('klaarLink').textContent = 'Terug naar de site';
+    $('klaarLink').href = 'https://flitsfoodstudio.com/'; $('klaarLink').textContent = 'Terug naar de site';
     $('pakketKeuze').hidden = false;
     Array.prototype.forEach.call(document.querySelectorAll('.seg.pk button'), function (b) { b.onclick = function () { kiesPakket(b.getAttribute('data-pk')); }; });
     var gevraagd = (qs.get('pakket') || '').toLowerCase();
